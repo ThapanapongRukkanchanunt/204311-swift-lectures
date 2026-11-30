@@ -35,7 +35,7 @@ export const slides = [
     "time": 2,
     "chapter": "Chapter 1 · Welcome to app design",
     "kind": "w03-tutorial",
-    "body": "<ul><li>Apple’s example: capturing moments of gratitude.</li><li>Our transfer case: finding the right campus service.</li><li>A useful design makes a person’s task clearer.</li></ul><p class=\"prompt\"><span>Discuss / predict</span>Should CampusHelp make it easier to choose the right service?</p>",
+    "body": "<ul><li>Define the goals of a new app by focusing on meeting people’s needs</li><li>Prioritize features to create a clear focus</li><li>Create a user journey</li><li>Create interactive prototypes</li><li>Organize your content</li><li>Conduct user testing</li><li>Use insights from testing to determine what parts of your design need iteration</li></ul><p class=\"prompt\"><span>Discuss / predict</span>Should CampusHelp make it easier to choose the right service?</p>",
     "source": "<a href=\"https://developer.apple.com/tutorials/develop-in-swift/welcome-to-app-design\" target=\"_blank\" rel=\"noopener\">Apple · welcome to app design</a>"
   },
   {
@@ -98,7 +98,7 @@ export const slides = [
     "time": 4,
     "chapter": "Chapter 1 · Organize your features / Essentials",
     "kind": "w03-tutorial",
-    "body": "<p class=\"lead\">Purpose is the filter.</p><ul><li>Grateful Moments: capture a moment and revisit it.</li><li>CampusHelp: choose the relevant service.</li><li>Keep a feature only when its role is clear.</li></ul><p class=\"prompt\"><span>Discuss / predict</span>Must both example apps include sharing with friends?</p>",
+    "body": "<ul><li>It’s tempting to try to include every feature.</li><li>Not every feature is critical.</li><li>Focus on your app’s purpose to decide what it truly needs.</li><li>Think about when, where, and how people will use your app.</li></ul><p class=\"prompt\"><span>Discuss / predict</span>What will really help them? What might get in the way?</p>",
     "source": "<a href=\"https://developer.apple.com/tutorials/develop-in-swift/organize-your-features\" target=\"_blank\" rel=\"noopener\">Apple · organize your features</a>"
   },
   {
