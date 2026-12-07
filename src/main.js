@@ -3,6 +3,8 @@ import './style.css';
 import './week02.css';
 import './illustrations.css';
 import './week01-draft.css';
+import './week04.css';
+import './week04.js';
 import {prepareFragments,fragmentProgress} from './reveal-groups.js';
 
 const reading = document.body.classList.contains('reading');

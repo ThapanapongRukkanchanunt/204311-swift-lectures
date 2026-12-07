@@ -25,6 +25,12 @@ if(!isReleased('03')){
  await rm(reviewImages,{recursive:true,force:true});
 }
 async function collect(root,dir=root){const result={};for(const entry of await readdir(dir,{withFileTypes:true})){const p=join(dir,entry.name);if(entry.isDirectory())Object.assign(result,await collect(root,p));else if(!p.endsWith('-offline.zip'))result[relative(root,p).replaceAll('\\','/')]=new Uint8Array(await readFile(p));}return result;}
+// Week 04 examples are held with the lecture, including in other weeks' offline ZIPs.
+if(!isReleased('04')){
+ const root=resolve(output,'images');const target=resolve(root,'week-04-examples');
+ if(!target.startsWith(root+sep))throw Error('Unsafe Week 04 cleanup path');
+ await rm(target,{recursive:true,force:true});
+}
 await mkdir(`${output}/downloads`,{recursive:true});
 await writeFile(`${output}/THIRD-PARTY-LICENSES.txt`,'Reveal.js (MIT)\n\n'+await readFile('node_modules/reveal.js/LICENSE','utf8'));
 for(const {week} of lessons){
@@ -40,6 +46,6 @@ for(const {week} of lessons){
  await writeFile(`${output}/downloads/week-${week}-offline.zip`,zipSync(offline));
 }
 if(process.argv.includes('--local-preview')){
- for(const type of ['practice','offline'])await copyFile(`${output}/downloads/week-03-${type}.zip`,`public/downloads/week-03-${type}.zip`);
+ for(const week of ['03','04'])for(const type of ['practice','offline'])await copyFile(`${output}/downloads/week-${week}-${type}.zip`,`public/downloads/week-${week}-${type}.zip`);
 }
 console.log(`Packaged ${lessons.filter(l=>isReleased(l.week)).length} available practice and offline lessons in ${output}.`);

@@ -1,0 +1,57 @@
+.w04-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.w04-layout>div,.w04-example{min-width:0}
+.w04-example{margin:0!important;align-self:start}
+.w04-example img{display:block;max-width:100%;max-height:385px;width:auto;height:auto;object-fit:contain;margin:0 auto}
+.w04-example a{display:block;border-radius:8px}
+.w04-example figcaption{font:17px/1.35 Arial,sans-serif;color:#49424F;margin-top:12px}
+.w04-example figcaption span{font-size:12px}
+.w04-example figcaption a{display:inline}
+.w04-image-set{display:flex;flex-direction:column;justify-content:center;gap:14px;background:#FFF;border:1px solid #DFD6ED;padding:16px;border-radius:18px;min-height:200px}
+.w04-image-set:has(img:nth-child(1)){min-width:0}
+.w04-image-set:has(>a:nth-child(2)) img{max-height:170px}
+#w04-gestures .w04-image-set,#w04-assistive .w04-image-set{flex-direction:row}
+#w04-gestures .w04-image-set a,#w04-assistive .w04-image-set a{width:50%}
+#w04-gestures .w04-image-set img,#w04-assistive .w04-image-set img{max-height:365px}
+.deck.enhanced .w04-talk h2{font-size:43px}
+.deck.enhanced .w04-talk .w04-layout{font-size:23px;line-height:1.4}
+.deck.enhanced .w04-talk .w04-layout .prompt{font-size:20px;padding:15px;margin-top:20px}
+.deck.enhanced .w04-talk .w04-layout .lead{font-size:1.12em}
+.deck.enhanced .w04-talk .w04-layout table{font-size:19px}
+.deck.enhanced .w04-talk .w04-layout td,.deck.enhanced .w04-talk .w04-layout th{padding:11px}
+.deck.enhanced .w04-code pre{font-size:20px;line-height:1.25;padding:16px;margin:0}
+.deck.enhanced .w04-code pre code{font-size:20px;line-height:1.2}
+.deck.enhanced .w04-code .w04-layout{grid-template-columns:1.45fr 1fr;gap:28px}
+.stack-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stack-buttons button{font:700 17px Arial,sans-serif;padding:11px 13px;border:2px solid #442574;border-radius:10px;color:#442574;background:#E9E0F7;cursor:pointer}
+.stack-buttons button[aria-pressed=true]{background:#442574;color:white}
+.stack-buttons button:focus-visible,.w04-example a:focus-visible{outline:4px solid #175A44;outline-offset:4px}
+.profile-inspector{position:relative;width:100%;max-width:350px;aspect-ratio:1;margin:auto;background:#fff}
+.profile-crop{display:block;width:100%;height:100%;overflow:hidden;border-radius:0!important}
+.profile-crop img{display:block;max-width:none!important;width:258.27%!important;max-height:none!important;height:auto!important;margin:0!important}
+.profile-boundary{display:none;position:absolute;border:4px solid #442574;pointer-events:none;box-sizing:border-box;background:#E9E0F733}
+.profile-boundary span{position:absolute;top:0;right:0;background:#442574;color:white;font:700 17px Arial,sans-serif;padding:4px}
+.profile-boundary[data-layer=z]{inset:0}
+.profile-boundary[data-layer=h]{left:0;right:0;top:78%;bottom:0}
+.profile-boundary[data-layer=v]{left:5%;right:8%;top:82%;bottom:4%}
+.profile-inspector[data-selected=z] [data-layer=z],.profile-inspector[data-selected=h] [data-layer=h],.profile-inspector[data-selected=v] [data-layer=v]{display:block}
+.stack-status{font-size:19px!important;min-height:65px;margin-top:15px!important;color:#442574}
+#w04-profile-code .profile-inspector{max-width:280px}
+#w04-profile-code .w04-example figcaption{font-size:14px;line-height:1.25}
+#w04-profile-code .stack-status{min-height:48px;margin-top:12px!important;margin-bottom:8px}
+#w04-profile-code .small{font-size:15px;line-height:1.25;margin-bottom:0}
+.overlay-result{margin:0!important;background:#F0EAF7}
+.overlay-result summary{font-size:20px!important;cursor:pointer}
+.overlay-result>.w04-example,.overlay-result>.small{padding:12px}
+.overlay-result .profile-inspector{max-width:330px}
+.w04-talk .small{font-size:17px}
+.reading .w04-layout,body:not(.enhanced) .w04-layout{grid-template-columns:1.1fr 1fr}
+.reading .profile-inspector{max-width:350px}
+@media(max-width:700px){.reading .w04-layout,body:not(.enhanced) .w04-layout{grid-template-columns:1fr}.reading .w04-example img,body:not(.enhanced) .w04-example img{max-width:100%}.reading .w04-code pre,body:not(.enhanced) .w04-code pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.w04-talk *{transition:none!important;animation:none!important}}
+
+/* Historical Instagram post viewport; original image remains intact. */
+.instagram-crop { display:block; position:relative; overflow:hidden; width:285px; max-width:100%; aspect-ratio:416 / 584; margin:0 auto; }
+.w04-example .instagram-crop img { position:absolute; width:259.6154%; max-width:none; height:auto; max-height:none; left:-21.6346%; top:-53.0822%; }
+
+.w04-example .instagram-template { display:block; }
+.w04-example .instagram-template img { max-height:385px; width:auto; max-width:100%; margin:auto; }

@@ -5,7 +5,7 @@ export const imageSteps={
  'w02-inversion-of-control':[1,1,2],'w02-recompute-not-relaunch':[1,1,3],
  'w02-source-of-truth':[0,1,1],'w02-single-multiple':[1,2,2],
  'w03-need':[1,2,3],'w03-pitch-1':[0,0,0],'w03-pitch-8':[0,0,0],
- 'w04-tree':[0,1,1],'w04-type':[0,1,2],
+ 'w04-tree':[0,0,0],'w04-type':[0,1,2],'w04-labels':[0,0,0],
  'w04-reading':[0,0,1],
  'w05-owner':[0,1],'w05-feedback':[2,0],'w05-cancel':[2,3],
  'w05-privacy':[0,1],
@@ -43,6 +43,8 @@ export function prepareFragments(slide){
  if(nodes.length){const caption=slide.querySelector('.teaching-illustration figcaption');if(caption)add(caption,Math.max(...nodes.map(n=>Number(n.dataset.fragmentIndex))));}
  // A single photograph/diagram supports the whole explanation, beginning at point 1.
  const evidence=slide.querySelector('.visual-evidence');if(evidence&&points.length)add(evidence,0);
+ // Week 04 examples accompany the first content point without an extra click.
+ if(points.length)slide.querySelectorAll('.w04-example').forEach(el=>add(el,0));
  const last=Math.max(0,...[...slide.querySelectorAll('.fragment')].map(el=>Number(el.dataset.fragmentIndex)));
  finalBoxes.forEach(box=>add(box,last));
 }

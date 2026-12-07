@@ -1,6 +1,6 @@
 # 204311 Swift Lectures
 
-Weeks 01–03 are released. Weeks 04–15 are held until explicit instructor confirmation; their site entries are disabled and direct lesson/lab URLs show a release notice. `scripts/availability.mjs` is the release allowlist. Build packaging excludes held practice, starter, Canvas and offline downloads while retaining authoring sources in the repository. This is a course-release gate, not private repository access control.
+Weeks 01–04 are released. Weeks 05–15 are held until explicit instructor confirmation; their site entries are disabled and direct lesson/lab URLs show a release notice. `scripts/availability.mjs` is the release allowlist. Build packaging excludes held practice, starter, Canvas and offline downloads while retaining authoring sources in the repository. This is a course-release gate, not private repository access control.
 
 ## Complete semester review draft
 
@@ -20,21 +20,63 @@ The lecture site will use Reveal.js with Vite and deploy to GitHub Pages. Restri
 
 ## Local development
 
-Week 03 lecture and lab were approved for production on 2026-11-22. Weeks 04–15 remain locked. Both local and production builds include the released weeks; local builds use .review-dist.
+Week 03 lecture and lab were approved for production on 2026-11-22. Week 04 is released as of 2026-12-07 and available for local review with `npm run dev` or `npm run build:local` (approved 2026-12-01). Local builds use `.review-dist`. Production builds release Weeks 01–04; Weeks 05–15 remain locked in production.
+
+Week 04 has 40 slides (120 minutes). Revised 2026-12-07: slides 1–19 follow the instructor's talk document, with stack-highlight buttons; slide 18 now uses an original nested-stack rectangle composition and new slide 19 asks students to reconstruct the instructor-selected Instagram frame template; every slide from 20 onward includes an example image. Apple examples are attributed and original diagrams are labeled. Week 04 publication was authorized on 2026-12-07; its examples are included in release downloads. The private authoring source and English/Thai guides stay outside this repository. Regenerate from the course root with `node Swift/week-04/lecture/generate.mjs` after editing that private authoring source, then run the local build below. Swift/device validation is pending; the practice README provides Xcode and iPad Playgrounds checks for the directory, profile and nested-stack examples.
 
 Week 03 has 26 Discovery and Prototypes slides (120 minutes), attributed Apple tutorial illustrations and a generated CampusHelp concept screen. The Thai Pick-a-Pal lab follows all six build sections of Create dynamic content and uses five screenshot submissions. Its canonical source and private notes remain outside this public repository; public content is in src/week03.mjs and content/labs/week-03.html.
 
 Screenshot reminders in Labs 1–3 use red labels and a brief border animation, with reduced-motion and static Canvas fallbacks. The shared generator applies this style to future releases. Apple images retain copyright, source links and provenance manifests; no open license is claimed. No Apple fonts or UI kits are bundled.
 
-Use Node.js 22.12 or later (Node 22 LTS is used in CI). Dependencies are pinned in package-lock.json.
+### First-time setup
 
-```text
+Install Node.js 22.12 or later with npm (Node 22 LTS is used in CI). Open a terminal in `Swift/lecture-site`. For this Windows checkout, use PowerShell:
+
+```powershell
+cd C:\Users\thaip\Documents\204311\Swift\lecture-site
+node --version
+npm --version
 npm ci
+```
+
+On macOS, change to your checkout's `Swift/lecture-site` directory and run the same Node/npm commands. `npm ci` installs the versions pinned in `package-lock.json`; run it again after that file changes. Installation requires internet access. If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm` in these commands.
+
+### Run the site while editing
+
+```sh
 npm run dev
+```
+
+Keep the terminal running and open the Local URL it prints, normally [http://127.0.0.1:5173/](http://127.0.0.1:5173/). If that port is busy, use the port shown in the terminal. Press **Ctrl+C** to stop the server.
+
+Week 04 is enabled locally at these paths under that URL:
+
+- Lecture: `/2027/week-04/`
+- Read view: `/2027/week-04/reading.html`
+- Lab: `/2027/week-04/lab/`
+
+The dev command generates the pages before starting Vite. After editing lesson content in `src/weekNN.mjs` or lab fragments in `content/labs/`, run `npm run generate:local` in a second terminal in the same directory, then refresh the browser. Restarting `npm run dev` also regenerates the pages. Edit the sources rather than the generated `2027/` HTML files.
+
+### Preview a complete local build with downloads
+
+Use this route to review Week 04 with its practice, Canvas and offline downloads:
+
+```sh
+npm run build:local
+npm run preview -- --outDir .review-dist
+```
+
+Open the printed Local URL, normally [http://127.0.0.1:4173/](http://127.0.0.1:4173/), and use the same lesson paths above. The build is saved in `.review-dist`; rebuild and refresh after changing content. The local build also prepares Week 04 ZIP downloads for the dev server. Press **Ctrl+C** to stop previewing.
+
+### Preview the production release
+
+```sh
 npm run build
 npm run check
 npm run preview
 ```
+
+This builds and checks `dist`, where only Weeks 01–04 are released. Plain `npm run preview` serves `dist`, so include `-- --outDir .review-dist` when reviewing locally unlocked Week 04. None of these commands publishes to GitHub Pages. After a production build, restart `npm run dev` to regenerate the locally unlocked pages.
 
 Week 01 lives at `/2027/week-01/`. `src/week01.mjs` is the student-facing content source. `npm run generate` produces static HTML so core content remains readable without JavaScript. Vite packages local assets using relative paths suitable for both a GitHub project site and an offline local server.
 

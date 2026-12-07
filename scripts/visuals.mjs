@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-export const visuals=JSON.parse(await readFile(new URL('../src/visuals.json',import.meta.url),'utf8'));
+export const visuals=JSON.parse(await readFile(new URL('../src/visuals.json',import.meta.url),'utf8')).filter(v=>v.week!=='04');
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 export function applyVisuals(slides){return slides.map(s=>{
  const v=visuals.find(v=>v.id===s.id);if(!v||s.body.includes('class="visual-layout'))return s;

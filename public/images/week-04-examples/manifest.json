@@ -1,0 +1,222 @@
+[
+  {
+    "file": "profile.png",
+    "source": "https://developer.apple.com/documentation/swiftui/building-layouts-with-stack-views",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image1.png",
+    "alt": "Apple profile UI and exploded diagram showing its ZStack, HStack, VStack and Spacer.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "2239f5cf1915e10c8a3818d93d7360e1e5513422c9e439bdeba812e5a7412cc6"
+  },
+  {
+    "file": "lazy.png",
+    "source": "https://developer.apple.com/documentation/swiftui/picking-container-views-for-your-content",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image2.png",
+    "alt": "Loaded views near a viewport and pending views farther away.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "39db43b09857d0b6a03fca12ea2fb46c92f571895517b46fcd90493c84d671e4"
+  },
+  {
+    "file": "grid.png",
+    "source": "https://developer.apple.com/documentation/swiftui/picking-container-views-for-your-content",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image3.png",
+    "alt": "A vertical phone directory compared with a larger two-dimensional grid.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "3a55abe1d33476997a3a64d83970b44d79bb8ba06d79f804def780ade1506691"
+  },
+  {
+    "file": "form.png",
+    "source": "https://developer.apple.com/documentation/swiftui/picking-container-views-for-your-content",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image4.png",
+    "alt": "Apple example showing platform-specific settings controls on iOS and macOS.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "c9b11f90327841d164edee707893cf12af0a74daddfc6d64a28ca37695d5ff2c"
+  },
+  {
+    "file": "stacks.png",
+    "source": "https://developer.apple.com/documentation/swiftui/building-layouts-with-stack-views",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image5.png",
+    "alt": "HStack arranges across, VStack down, and ZStack in depth.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "6830f23827a0954c496ea8dea356960c50594cec3ac4b1a45c1131ba71c7385e"
+  },
+  {
+    "file": "alignment.png",
+    "source": "https://developer.apple.com/documentation/swiftui/building-layouts-with-stack-views",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image7.png",
+    "alt": "Leading, center and trailing alignment of a name and a shorter role label.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "bc2a0c8aed896c96479294c2dd3392e8c6e698d3b2af02ba0abc69f2e77fe3a7"
+  },
+  {
+    "file": "spacer.png",
+    "source": "https://developer.apple.com/documentation/swiftui/building-layouts-with-stack-views",
+    "original": "Instructor-supplied week4_talk.docx: word/media/image8.png",
+    "alt": "A Spacer below, between and above content changes placement along a vertical stack.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "4576a6b68d52eabd779198b9869303e00847e79cf32af90401fb60a97aa7f3dc"
+  },
+  {
+    "file": "accessibility-font-weight-large-thin.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-font-weight-large-thin@2x.png",
+    "alt": "An illustration of a rectangular view containing the word 'Hello,' formatted thin, at a large font size.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "1f48fce6c82c479b5c7784409e65dc0c2bc1ab3ffae058c9b6bc6c8f0d9edc90"
+  },
+  {
+    "file": "accessibility-font-weight-small-bold.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-font-weight-small-bold@2x.png",
+    "alt": "An illustration of a rectangular view containing the word 'Hello,' formatted bold, at a small font size.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "5547c3e07701f1ce25f4da48886c9f3a13fa6ead271be04baf57e8050218582f"
+  },
+  {
+    "file": "accessibility-differentiate-with-shapes-correct.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-differentiate-with-shapes-correct@2x.png",
+    "alt": "An illustration of a green circle containing a checkmark to the left of a red octagon containing an X.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "949579f5a04a3be4317a058ab64fa6a46fc66920e6dca1fca5b9b1aa1f4ff436"
+  },
+  {
+    "file": "accessibility-differentiate-with-shapes-incorrect.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-differentiate-with-shapes-incorrect@2x.png",
+    "alt": "An illustration of a green circle to the left of a red circle.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "3a3f70d987d8acc7dee0ac1e54100d363d6d325a475c7da10e1eee16e1ae0d53"
+  },
+  {
+    "file": "accessibility-haptic-audio-combo.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-haptic-audio-combo@2x.png",
+    "alt": "An illustration of an iPhone device vibrating as music plays from the device.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "c1f9f4329dbe445b4be963ff8995b45c45fc9f712fed2659d5d0793d12ad7c4f"
+  },
+  {
+    "file": "accessibility-controls-spacing-correct.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-controls-spacing-correct@2x.png",
+    "alt": "An illustration showing three buttons: rewind, play, and fast forward. The buttons are spaced apart, with sufficient padding between them.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "cf681df24d0489fb565b013daacdd60e083b044f2146c8d16d25fae00437d67b"
+  },
+  {
+    "file": "accessibility-controls-spacing-incorrect.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-controls-spacing-incorrect@2x.png",
+    "alt": "An illustration showing three buttons: rewind, play, and fast forward. The buttons have insufficient padding between them.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "13fd1f76d37ead936231a550a3d172dee6f8dc8bdac3785a8a04b725de0e9319"
+  },
+  {
+    "file": "accessibility-tap-to-delete.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-tap-to-delete@2x.png",
+    "alt": "An illustration of a table view in edit mode. The rows of the table include delete buttons.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "617c9c592423b49b914f361070c785c4c661b4780b4568e4c845a7003280a673"
+  },
+  {
+    "file": "accessibility-swipe-to-delete.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-swipe-to-delete@2x.png",
+    "alt": "An illustration of a table view. One of the rows in the table is swiped to the left to reveal a delete button.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "cee39fee1e8e9a31b6b4cfcd4331696c127bf14a384c47dc57656430c40056a2"
+  },
+  {
+    "file": "accessibility-assistive-access-camera.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-assistive-access-camera@2x.png",
+    "alt": "A screenshot of the Camera app in Assistive Access, showing an interface with three large buttons: Photo, Video, and Back.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "46ba234c00b1b42b22c4a1456f770afd5b5ea8d9dc42f3861fd1eff5f4c98791"
+  },
+  {
+    "file": "accessibility-assistive-access-camera-photo-mode.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/accessibility-assistive-access-camera-photo-mode@2x.png",
+    "alt": "A screenshot of the Camera app open to the photo screen in Assistive Access, showing an interface with two large buttons: Take Photo and Back.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "1ba18906904919cf9443322992c56fd6486c0d07b4a12c147fc6e949b02d4f5d"
+  },
+  {
+    "file": "visionos-accessibility-zoom-lens.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.HIG/visionos-accessibility-zoom-lens@2x.png",
+    "alt": "A screenshot of an app's window in visionOS. A zoom lens is visible above a portion of the window, and displays a zoomed-in version of the content beneath the lens.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "f64b612707877a8763da919a2b8ff77db087aa68ca939424e8a3a6832898b07c"
+  },
+  {
+    "file": "switch-control-card.png",
+    "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+    "original": "https://developer.apple.com/tutorials/images/com.apple.Accessibility/switch-control-card@2x.png",
+    "alt": "Apple example of Switch Control access on a device.",
+    "author": "Apple Inc.",
+    "rights": "Copyright Apple Inc. All rights reserved. Selected educational example for local review; no open redistribution license asserted.",
+    "changes": "Unmodified image; CSS scales for display.",
+    "retrieved": "2026-12-07",
+    "sha256": "aca58969b3db643630b1dda8183145a35d320d762b4825cb72e38554f4766acc"
+  }
+]
