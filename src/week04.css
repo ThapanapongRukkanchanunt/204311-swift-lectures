@@ -49,9 +49,5 @@
 @media(max-width:700px){.reading .w04-layout,body:not(.enhanced) .w04-layout{grid-template-columns:1fr}.reading .w04-example img,body:not(.enhanced) .w04-example img{max-width:100%}.reading .w04-code pre,body:not(.enhanced) .w04-code pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.w04-talk *{transition:none!important;animation:none!important}}
 
-/* Historical Instagram post viewport; original image remains intact. */
-.instagram-crop { display:block; position:relative; overflow:hidden; width:285px; max-width:100%; aspect-ratio:416 / 584; margin:0 auto; }
-.w04-example .instagram-crop img { position:absolute; width:259.6154%; max-width:none; height:auto; max-height:none; left:-21.6346%; top:-53.0822%; }
 
-.w04-example .instagram-template { display:block; }
-.w04-example .instagram-template img { max-height:385px; width:auto; max-width:100%; margin:auto; }
+.feed-sequence{display:flex;align-items:center;gap:8px}.feed-sequence a{flex:1;min-width:0}.w04-example .feed-sequence img{width:100%;height:auto;max-height:360px;object-fit:contain}
