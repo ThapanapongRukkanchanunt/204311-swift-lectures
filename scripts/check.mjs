@@ -23,7 +23,7 @@ for(const v of visuals){
 }
 console.log('PASS: image provenance, attribution, alt text, asset hashes and private-cue boundary.');
 const artwork=JSON.parse(await readFile('dist/images/openmoji/manifest.json','utf8'));
-assert.equal(illustrations.length,59);
+assert.equal(illustrations.length,62);
 assert.equal(new Set(illustrations.map(v=>v.id)).size,illustrations.length);
 for(const a of artwork.assets){
  assert.ok(a.author&&a.source&&a.title);
@@ -38,7 +38,7 @@ for(const v of illustrations){
  assert.ok(s.body.includes('CC BY-SA 4.0'));
 }
 await access('dist/images/openmoji/LICENSE.txt');
-console.log('PASS: 59 shared manifest illustrations, original artwork hashes, source/artist/license metadata and dedicated code layouts. Week 04 has separately verified examples.');
+console.log('PASS: 62 shared manifest illustrations, original artwork hashes, source/artist/license metadata and dedicated code layouts. Week 04 has separately verified examples.');
 assert.equal(lessons.length,15);
 for(const lesson of lessons){
  assert.equal(lesson.slides.reduce((n,s)=>n+s.time,0),120,lesson.week);

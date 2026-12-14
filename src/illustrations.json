@@ -286,22 +286,68 @@
     ]
   },
   {
-    "id": "w05-owner",
+    "id": "w05-form-problem",
     "week": "05",
-    "type": "compare",
-    "caption": "Editing and committed data have different lifetimes.",
+    "type": "flow",
+    "caption": "A form needs state storage and a defined update rule.",
     "nodes": [
       {
+        "icon": "text",
+        "label": "Form fields",
+        "detail": "Username, Email, Password",
+        "file": "1F524.svg"
+      },
+      {
         "icon": "pencil",
-        "label": "Draft",
-        "detail": "Changes with each edit",
+        "label": "Binding mechanism",
+        "detail": "Syncs UI edits with state",
         "file": "270F.svg"
       },
       {
         "icon": "cabinet",
-        "label": "Committed value",
-        "detail": "Stays stable until acceptance",
+        "label": "State variables",
+        "detail": "Ready to validate and submit",
         "file": "1F5C4.svg"
+      }
+    ]
+  },
+  {
+    "id": "w05-binding-modes",
+    "week": "05",
+    "type": "compare",
+    "caption": "“Bound to a variable” can mean per-keystroke sync or commit-on-action.",
+    "nodes": [
+      {
+        "icon": "pencil",
+        "label": "Continuous binding",
+        "detail": "Updates variable on every keystroke",
+        "file": "270F.svg"
+      },
+      {
+        "icon": "check",
+        "label": "Pseudo-binding",
+        "detail": "Updates variable on Return, blur, or Submit",
+        "file": "2705.svg"
+      }
+    ]
+  },
+  {
+    "id": "w05-swiftui-textfield",
+    "week": "05",
+    "type": "compare",
+    "caption": "SwiftUI chooses continuous or commit updates based on initializer type.",
+    "nodes": [
+      {
+        "icon": "text",
+        "label": "text: $username",
+        "detail": "String updates as each character is typed",
+        "file": "1F524.svg"
+      },
+      {
+        "icon": "ruler",
+        "label": "value: $year, format:",
+        "detail": "Parses and updates when edit is committed",
+        "file": "1F4CF.svg"
       }
     ]
   },
@@ -309,24 +355,24 @@
     "id": "w05-derived",
     "week": "05",
     "type": "flow",
-    "caption": "Recalculate validity from the current input.",
+    "caption": "Recalculate validity from the current bound state.",
     "nodes": [
       {
         "icon": "text",
-        "label": "Draft input",
-        "detail": "A request title",
+        "label": "Bound inputs",
+        "detail": "username, email, password",
         "file": "1F524.svg"
       },
       {
         "icon": "ruler",
-        "label": "Validation rule",
-        "detail": "Trim, then check the input",
+        "label": "Validation rules",
+        "detail": "Trim, format check, length >= 8",
         "file": "1F4CF.svg"
       },
       {
         "icon": "check",
         "label": "Derived validity",
-        "detail": "Controls feedback and acceptance",
+        "detail": "Controls feedback and Register button",
         "file": "2705.svg"
       }
     ]
@@ -335,7 +381,7 @@
     "id": "w05-feedback",
     "week": "05",
     "type": "compare",
-    "caption": "Feedback identifies a repair while preserving useful input.",
+    "caption": "Feedback identifies a repair at the right moment while preserving input.",
     "nodes": [
       {
         "icon": "warning",
@@ -346,8 +392,28 @@
       {
         "icon": "speech",
         "label": "Actionable",
-        "detail": "Enter a request title",
+        "detail": "Enter an email with @ (e.g. name@cmu.ac.th)",
         "file": "1F4AC.svg"
+      }
+    ]
+  },
+  {
+    "id": "w05-owner",
+    "week": "05",
+    "type": "compare",
+    "caption": "Continuous editing inside the form; action-triggered commit to saved data.",
+    "nodes": [
+      {
+        "icon": "pencil",
+        "label": "Draft",
+        "detail": "Bound continuously to TextFields",
+        "file": "270F.svg"
+      },
+      {
+        "icon": "cabinet",
+        "label": "Committed value",
+        "detail": "Updates only on Save action",
+        "file": "1F5C4.svg"
       }
     ]
   },
@@ -375,18 +441,18 @@
     "id": "w05-privacy",
     "week": "05",
     "type": "compare",
-    "caption": "Collect data because the task needs it.",
+    "caption": "Minimize collected fields and protect sensitive bindings.",
     "nodes": [
       {
         "icon": "clipboard",
-        "label": "Request purpose",
-        "detail": "A title and relevant details",
+        "label": "Task-essential data",
+        "detail": "Username, email, obscured password",
         "file": "1F4CB.svg"
       },
       {
         "icon": "lock",
         "label": "Data boundary",
-        "detail": "Unrelated personal data stays out",
+        "detail": "No extra PII; never log secrets",
         "file": "1F512.svg"
       }
     ]

@@ -67,3 +67,22 @@ body:not(.enhanced) #overview{display:none}
 @media print{.deck.enhanced .slides{width:100%!important;height:auto!important;inset:auto!important}.deck.enhanced .slide-inner{width:auto;min-height:0}.reveal .slides .fragment{opacity:1!important;visibility:visible!important;transform:none!important}}
 .home .lesson-card.locked-card{background:#EEECEE;border-color:#D4CFD5;color:#625B66;box-shadow:none;cursor:not-allowed}.home .locked-card h2,.home .locked-card .eyebrow,.home .locked-card .week-number{color:#625B66}.home .locked-resources{color:#625B66}
 @media print{.toolbar,.navigation,.course-progress,.skip,dialog,button{display:none!important}body,.reveal,.slides{height:auto!important;overflow:visible!important;position:static!important;transform:none!important}.deck.enhanced .slides>section,.reveal .slides>section{display:block!important;position:relative!important;opacity:1!important;visibility:visible!important;transform:none!important;height:auto!important;break-after:page}.slide-inner{padding:20px}.reveal{font-size:18px}.reveal h2{font-size:32px}.reveal details .answer{display:block}.phone{box-shadow:none}}
+
+/* Week 05 keeps each field example beside its update diagram. */
+.deck.enhanced :is(#w05-swiftui-textfield,#w05-derived) .illustration-layout {
+  display:grid; grid-template-columns: 730px 1fr; gap:26px;
+}
+.deck.enhanced :is(#w05-swiftui-textfield,#w05-derived) .illustration-scene {
+  display:grid; grid-template-columns:1fr; gap:24px; padding:18px;
+}
+.deck.enhanced #w05-swiftui-textfield .illustration-node {
+  flex-direction:row; text-align:left; padding:0; border:none;
+}
+.deck.enhanced #w05-derived .sequence-arrow {display:block;left:22px}
+.deck.enhanced section[id^="w05-"] pre {
+  padding:14px 18px; line-height:1.24; margin:0 0 12px;
+}
+.deck.enhanced section[id^="w05-"] .prompt {padding:12px 16px;margin:12px 0}
+.deck.enhanced section[id^="w05-"] .code-label {margin-bottom:8px}
+.deck.enhanced #w05-controls .visual-gallery img {height:395px}
+body:not(.enhanced) section[id^="w05-"] pre {white-space:pre-wrap; overflow-wrap:anywhere}
