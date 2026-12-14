@@ -46,6 +46,7 @@ for(const {week} of lessons){
  await writeFile(`${output}/downloads/week-${week}-offline.zip`,zipSync(offline));
 }
 if(process.argv.includes('--local-preview')){
- for(const week of ['03','04'])for(const type of ['practice','offline'])await copyFile(`${output}/downloads/week-${week}-${type}.zip`,`public/downloads/week-${week}-${type}.zip`);
+ await copyFile(output+'/downloads/week-05-starter.zip','public/downloads/week-05-starter.zip');
+ for(const week of ['03','04','05'])for(const type of ['practice','offline'])await copyFile(`${output}/downloads/week-${week}-${type}.zip`,`public/downloads/week-${week}-${type}.zip`);
 }
 console.log(`Packaged ${lessons.filter(l=>isReleased(l.week)).length} available practice and offline lessons in ${output}.`);
