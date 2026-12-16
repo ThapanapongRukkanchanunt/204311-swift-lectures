@@ -176,7 +176,7 @@ export const slides = [
     "title": "Summary and lab connection",
     "time": 5,
     "chapter": "W05 · Input, State, Binding and Validation",
-    "body": "<ul><li>SwiftUI updates strings as you edit and formatted numbers on commit. Compare live callbacks with reading a field on submit.</li><li>Use prompts, keyboard settings and @FocusState to guide input. Give child fields a binding to one owner.</li><li>In Campus Help, derive validity from the draft. Save accepts it and Cancel leaves the saved request intact.</li></ul><p class=\"download-links\"><a href=\"../../downloads/week-05-practice.zip\" download>Practice source ↓</a> · <a href=\"lab/\">Lab sheet</a></p>",
+    "body": "<ul><li>SwiftUI updates strings as you edit and formatted numbers on commit. Compare live callbacks with reading a field on submit.</li><li>Use prompts, keyboard settings and @FocusState to guide input. Give child fields a binding to one owner.</li><li>On Home, show Post only when the caption and photos are ready. Back discards the draft and leaves the feed intact.</li></ul><p class=\"download-links\"><a href=\"../../downloads/week-05-practice.zip\" download>Practice source ↓</a> · <a href=\"lab/\">Lab sheet</a></p>",
     "source": "<a href=\"https://developer.apple.com/documentation/swiftui/textfield\">Apple TextField</a> · <a href=\"https://developer.apple.com/documentation/swiftui/binding\">Apple Binding</a>"
   },
   {
