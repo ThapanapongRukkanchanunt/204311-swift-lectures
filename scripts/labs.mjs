@@ -15,7 +15,7 @@ for(const [week,title] of labs){
  const fragment=styleCaptureCallouts(await readFile(`content/labs/week-${week}.html`,'utf8'));
  if(/<!--|<script|<style|<html|<head|<body/i.test(fragment))throw Error('Lab must be a student-facing HTML fragment');
  await mkdir(`2027/week-${week}/lab`,{recursive:true});
- const webFragment=week==='05'?fragment.replace('https://thapanapongrukkanchanunt.github.io/204311-swift-lectures/downloads/week-05-starter.zip','../../../downloads/week-05-starter.zip'):fragment;
+ const webFragment=week==='05'?fragment.replaceAll('https://thapanapongrukkanchanunt.github.io/204311-swift-lectures/','../../../'):fragment;
  await writeFile(`2027/week-${week}/lab/index.html`,shell(`W${week}-Lab: ${title}`,`<nav aria-label="นำทางใบงาน"><a href="../../labs/">ใบงานทั้งหมด</a> · <a href="../">สไลด์ Week ${week}</a> · <a href="../../../downloads/labs/week-${week}-canvas.html" download>ดาวน์โหลด HTML สำหรับ Canvas</a></nav>${['03','04'].includes(week)?'':'<p class="draft">ฉบับรอตรวจทาน</p>'}${webFragment}`,'../../../'));
  let canvasFragment=fragment.replaceAll('src="../../../images/', 'src="../../images/');
  if(week==='04')canvasFragment=fragment.replaceAll('../../../images/week-04-lab/','https://thapanapongrukkanchanunt.github.io/204311-swift-lectures/images/week-04-lab/');
