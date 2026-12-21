@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile, mkdir, rm, copyFile } from 'node:fs/promi
 import { join, relative, resolve, sep } from 'node:path';
 import { zipSync, strToU8 } from 'fflate';
 import {lessons} from './lessons.mjs';
-import {isReleased} from './availability.mjs';
+import {isLabReleased,isReleased} from './availability.mjs';
 const output=process.argv.includes('--local-preview')?'.review-dist':'dist';
 // Vite copies public assets first. Strip unreleased downloads from dist only;
 // retain authoring sources for a later instructor-approved release.
@@ -10,7 +10,8 @@ const downloadRoot=resolve(`${output}/downloads`);
 for(const dir of [downloadRoot,join(downloadRoot,'labs')]){
  for(const entry of await readdir(dir,{withFileTypes:true})){
   const match=entry.name.match(/^week-(\d{2})(?:-|\.)/);
-  if(match&&!isReleased(match[1])){
+  const available=dir!==downloadRoot || entry.name.includes("-starter") ? isLabReleased : isReleased;
+  if(match&&!available(match[1])){
    const target=resolve(dir,entry.name);
    if(!target.startsWith(downloadRoot+sep))throw Error('Unsafe download cleanup path');
    await rm(target,{recursive:entry.isDirectory(),force:true});
@@ -37,6 +38,7 @@ for(const {week} of lessons){
  if(!isReleased(week))continue;
  const practice=week==='01'?'practice':`week-${week}-practice`;
  await writeFile(`${output}/downloads/week-${week}-practice.zip`,zipSync(await collect('public/downloads/'+practice)));
+ if(!isLabReleased(week))continue;
  try { const starter=await collect(`public/downloads/week-${week}-starter`); await writeFile(`${output}/downloads/week-${week}-starter.zip`,zipSync(starter)); } catch(e) { if(e.code!=='ENOENT')throw e; }
 }
 for(const {week} of lessons){
@@ -46,7 +48,8 @@ for(const {week} of lessons){
  await writeFile(`${output}/downloads/week-${week}-offline.zip`,zipSync(offline));
 }
 if(process.argv.includes('--local-preview')){
- await copyFile(output+'/downloads/week-05-starter.zip','public/downloads/week-05-starter.zip');
- for(const week of ['03','04','05'])for(const type of ['practice','offline'])await copyFile(`${output}/downloads/week-${week}-${type}.zip`,`public/downloads/week-${week}-${type}.zip`);
+ for(const name of await readdir(downloadRoot)){
+  if(/^week-0[3-8]-.*\.zip$/.test(name))await copyFile(join(downloadRoot,name),join('public/downloads',name));
+ }
 }
 console.log(`Packaged ${lessons.filter(l=>isReleased(l.week)).length} available practice and offline lessons in ${output}.`);
