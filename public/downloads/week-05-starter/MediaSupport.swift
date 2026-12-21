@@ -1,6 +1,5 @@
 import SwiftUI
 import PhotosUI
-import AVFoundation
 import UIKit
 
 // Shared class utilities. No uploads, photo-library writes or persistent storage.
@@ -143,95 +142,5 @@ struct GallerySelection: View {
 private extension UIImage {
     var labSize: UIImage {
         preparingThumbnail(of: CGSize(width: 1024, height: 1024)) ?? self
-    }
-}
-
-struct StoryCamera: View {
-    let onPhoto: (UIImage) -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var ready = false
-    @State private var problem: String?
-    @State private var finished = false
-
-    var body: some View {
-        Group {
-            if ready {
-                CameraPicker { result in
-                    guard !finished else { return }
-                    finished = true
-                    if let photo = result { onPhoto(photo.labSize) }
-                    dismiss()
-                }.ignoresSafeArea()
-            } else {
-                VStack(spacing: 24) {
-                    Text("Your story").font(.title)
-                    if let problem = problem {
-                        Text(problem)
-                        Button("Use a sample instead of the camera") {
-                            onPhoto(Sample.leaf)
-                            dismiss()
-                        }
-                    } else {
-                        ProgressView("Checking camera access…")
-                    }
-                    Button("Cancel", role: .cancel) { dismiss() }
-                }.padding()
-            }
-        }
-        .task { await checkAccess() }
-    }
-
-    @MainActor private func checkAccess() async {
-        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
-            problem = "This device has no available camera."
-            return
-        }
-        let key = "NSCameraUsageDescription"
-        guard let purpose = Bundle.main.object(forInfoDictionaryKey: key) as? String,
-              !purpose.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            problem = "Add a camera purpose in the project settings and run again."
-            return
-        }
-        var allowed = AVCaptureDevice.authorizationStatus(for: .video) == .authorized
-        if AVCaptureDevice.authorizationStatus(for: .video) == .notDetermined {
-            allowed = await AVCaptureDevice.requestAccess(for: .video)
-        }
-        guard !Task.isCancelled else { return }
-        if allowed {
-            ready = true
-        } else {
-            problem = "Camera access is off or restricted. You can cancel or use a sample."
-        }
-    }
-}
-
-private struct CameraPicker: UIViewControllerRepresentable {
-    let finish: (UIImage?) -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(finish) }
-
-    func makeUIViewController(context: Context) -> UIImagePickerController {
-        let picker = UIImagePickerController()
-        picker.sourceType = .camera
-        picker.cameraCaptureMode = .photo
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ picker: UIImagePickerController, context: Context) {}
-
-    @MainActor final class Coordinator: NSObject, UIImagePickerControllerDelegate,
-        UINavigationControllerDelegate {
-        private let finish: (UIImage?) -> Void
-        init(_ finish: @escaping (UIImage?) -> Void) { self.finish = finish }
-
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-            finish(nil)
-        }
-
-        func imagePickerController(_ picker: UIImagePickerController,
-            didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            finish(info[.originalImage] as? UIImage)
-        }
     }
 }

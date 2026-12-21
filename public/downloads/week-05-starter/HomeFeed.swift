@@ -70,8 +70,7 @@ struct HomeFeed: View {
         Story(author: "paper.fern", photo: Sample.leaf),
         Story(author: "cloud.notes", photo: Sample.hill)
     ]
-    @State private var mine: Story?
-    @State private var showCamera = false
+    @State private var hasStory = false
 
     var body: some View {
         NavigationStack {
@@ -84,11 +83,14 @@ struct HomeFeed: View {
                                 // TODO J
                                 // END J
                             } label: {
-                                MyStory(story: mine)
+                                // BEGIN K
+                                // TODO K
+                                MyStory(hasStory: false)
+                                // END K
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(mine == nil
-                                ? "Add to your story" : "New story added. Take another photo")
+                            .accessibilityLabel("Your story")
+                            .accessibilityValue(Text(hasStory ? "Ring visible" : "No ring"))
                             ForEach(friends) { story in
                                 StoryBadge(story: story)
                             }
@@ -110,9 +112,6 @@ struct HomeFeed: View {
                     // END E
                 }
             }
-            // BEGIN K
-            // TODO K
-            // END K
         }
     }
 }
@@ -172,12 +171,12 @@ struct NewPost: View {
 }
 
 private struct MyStory: View {
-    let story: Story?
+    let hasStory: Bool
 
     var body: some View {
         VStack {
             ZStack(alignment: .bottomTrailing) {
-                Image(uiImage: story?.photo ?? Sample.person)
+                Image(uiImage: Sample.person)
                     .resizable().scaledToFill()
                     .frame(width: 62, height: 62)
                     .clipShape(Circle())
@@ -193,8 +192,7 @@ private struct MyStory: View {
                     .foregroundStyle(.white, Color.feedPurple)
                     .background(Circle().fill(.white))
             }
-            Text(story?.author ?? "Your story").font(.caption)
-            if story != nil { Text("New").font(.caption.bold()) }
+            Text("Your story").font(.caption)
         }
     }
 }

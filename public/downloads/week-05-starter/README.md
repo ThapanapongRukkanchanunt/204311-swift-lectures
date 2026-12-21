@@ -7,24 +7,14 @@ Use the Thai sheet for the numbered tasks. You need iOS or iPadOS 16 or later an
 - Week 04 project. Work on a duplicate. Add HomeFeed.swift and MediaSupport.swift to the app target. Replace just the Home tab content with HomeFeed(). Keep the existing ContentView.swift, other tabs and @main file. HomeFeed already provides a NavigationStack.
 - Fresh project. Create a SwiftUI iOS App in Xcode or an App in Swift Playgrounds. Replace ContentView.swift with the supplied copy and add HomeFeed.swift and MediaSupport.swift. Keep the generated @main file.
 
-Already built reusable posts and stories? Keep one definition of each type. Compare the fields with example A and adapt the two ForEach rows to your views. Keep MyStory for the camera. Start with task 3.
-
-## Mac with Xcode
-
-1. Connect an unlocked iPhone or iPad to your Mac with a data cable. Confirm Trust if prompted and you trust this Mac. Choose the physical device by name in Xcode’s run destination menu. Use Manage Devices to pair it if necessary.
-2. If prompted on an authorized device, open Settings → Privacy & Security → Developer Mode. Enable it, restart, then confirm on the device.
-3. Select your app target → Info. Add Privacy - Camera Usage Description (NSCameraUsageDescription). Enter “Take a photo for your story on this device.”
-4. If signing needs setup, sign in under Xcode → Settings → Apple Accounts. In Signing & Capabilities use Set Up Signing or Automatically manage signing, select your team and use a unique bundle identifier. Click Register if prompted.
-5. Press ⌘R. Check that Home opens on the connected device. Simulator can preview posts. Test camera capture on the physical iPhone or iPad.
-
-## Swift Playgrounds on iPad
-
-Open App Settings → Capabilities → + → Camera. Enter “Take a photo for your story on this device.” Tap Add, then Run on the iPad.
+Already built reusable posts and stories? Keep one definition of each type. Compare the fields with example A and adapt the two ForEach rows to your views. Keep MyStory for the ring exercise. Start with task 3.
 
 ## First run
 
-Look for “A morning walk” and “Under the trees”. Neither plus button works yet. In HomeFeed.swift find each TODO from the sheet and replace the content between the matching BEGIN and END comments.
+Choose an iPhone Simulator in Xcode and press Command-R, or tap Run in Swift Playgrounds on iPad. Make sure Photos on that destination has two non-sensitive images. No camera setup is needed.
 
-Capture your evidence before running again. Posts and stories live in memory. The sample fallback checks the story badge only. Avoid photographing people or private information.
+Look for “A morning walk” and “Under the trees”. Neither plus button works yet. In HomeFeed.swift replace the content between each pair of BEGIN and END comments as directed in the sheet.
 
-[Apple device setup](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) · [Developer Mode](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)
+Save captures 1–3 before running again. Posts stay in memory. For captures 4 and 5 compare the same profile image before and after tapping the Your story plus. Only the ring changes.
+
+[SwiftUI State](https://developer.apple.com/documentation/swiftui/state) · [PhotosPicker](https://developer.apple.com/documentation/photosui/photospicker)
