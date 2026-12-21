@@ -33,6 +33,10 @@ export function prepareFragments(slide){
  const points=[...slide.querySelectorAll('li, .cards > .card, .criteria > div, tbody > tr')].filter(el=>!inFinalBox(el));
  const add=(item,index)=>{item.classList.add('fragment','fade-up');item.dataset.fragmentIndex=String(index);};
  points.forEach(add);
+ if(slide.classList.contains('lesson6')){
+  const diagrams=slide.querySelectorAll('.v6, .pair6 > div > .strip6');
+  diagrams.forEach((el,i)=>add(el,Math.min(i,points.length-1)));
+ }
  // Draft-specific visuals follow the bullet they explain, without extra steps.
  if(slide.id==='ergonomics')slide.querySelectorAll('.people-pair svg').forEach((el,i)=>add(el,Math.min(i,points.length-1)));
  if(['primary-task','adaptation','comfortable-reach','purposeful-permission'].includes(slide.id))slide.querySelectorAll('.demo-phone, .app-screenshot').forEach(el=>add(el,0));

@@ -86,3 +86,27 @@ body:not(.enhanced) #overview{display:none}
 .deck.enhanced section[id^="w05-"] .code-label {margin-bottom:8px}
 .deck.enhanced #w05-controls .visual-gallery img {height:395px}
 body:not(.enhanced) section[id^="w05-"] pre {white-space:pre-wrap; overflow-wrap:anywhere}
+
+/* Week 06 collection traces */
+.lesson6 .pair6 {display:grid;grid-template-columns:minmax(0, 0.94fr) minmax(0,1.25fr);align-items:center;gap:40px;margin:28px 0}
+.lesson6 .strip6 {display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.lesson6 .strip6 strong {width:105px;color:#442574}
+.lesson6 .strip6 b {flex:1;text-align:center;background:#E9E0F7;color:#442574;border:2px solid #6D3BC1;border-radius:12px;padding:16px 6px}
+.lesson6 .strip6:nth-child(2) b {background:#FFEDCD;color:#74420A;border-color:#C37414}
+.lesson6 .strip6:last-child b {background:#D9F2E8;color:#175A44;border-color:#218060}
+.lesson6 .v6 {display:flex;flex-direction:column;align-items:center;font:21px/1.25 Consolas,monospace;margin:0 0 14px;color:#442574}
+.lesson6 .v6 svg {width:290px;max-width:100%}
+.lesson6 .v6 figcaption {overflow-wrap:anywhere;max-width:100%}
+.deck.enhanced .lesson6 .pair6 pre,.deck.enhanced .lesson6 .task6 pre {font:22px/1.32 Consolas,monospace;padding:18px;margin:0 0 12px}
+.deck.enhanced .lesson6 .lead {font-size:29px}
+.lesson6 .pick6 {display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:12px 0}
+.lesson6 .pick6 :is(button,select){min-height:44px;padding:5px 12px;background:#E9E0F7;color:#442574;border:2px solid #6D3BC1;border-radius:10px;font:inherit}
+.deck.enhanced .lesson6:has(.task6) :is(ul,li,.lead,.prompt,.sources){margin-bottom:10px;margin-top:8px!important}
+.deck.enhanced .lesson6:has(.task6) li {font-size:22px}
+body:not(.enhanced) .lesson6 .pair6{display:block}
+body:not(.enhanced) .lesson6 pre code{overflow-wrap:anywhere;white-space:pre-wrap}
+body:not(.enhanced) .lesson6 .strip6 strong{width:100%}
+
+.deck.enhanced .lesson6 .slide-inner{padding-block:26px}
+.deck.enhanced .lesson6 .pair6{margin:18px 0}
+.deck.enhanced .lesson6 .sources{margin-top:14px!important}

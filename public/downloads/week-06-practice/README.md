@@ -1,9 +1,11 @@
-# Week 06 practice
+# W06 · Campus help queue
 
-Use a new SwiftUI App/App playground, retain its App entry, and replace ContentView.swift. Provisional iOS/iPadOS 16+. Add duplicate North stops, filter and remove one. Remaining stops must keep their identity. The data is intentionally in memory. No network or packages required.
+Create a new SwiftUI iOS App in Xcode or an App playground on iPad. Keep its App entry pointing at ContentView(). Replace only the new ContentView.swift with this file and run. Provisional baseline iOS/iPadOS 16+. Device testing pending. Fictional in-memory data, no permissions or network.
 
-Original CS 311 teaching example, not a lab solution. Do not overwrite existing student work. Swift compilation and runtime behavior remain pending verification on the course Macs and iPads.
+1. Predict the topic count and sum of waits before opening the app.
+2. Turn on Longest first, then turn it off. Check the original arrival order returns.
+3. Turn on At least 10 minutes. Close tickets 41 and 43. Explain why ticket 42 still has a topic even though the visible list is empty.
+4. Clear the filter, close 42 and compare the empty messages. Stop and run again to reset.
+5. Optional practice — change the comparison to > and trace the boundary case.
 
-Sources (2026-09-27):
-- [Apple ForEach](https://developer.apple.com/documentation/swiftui/foreach) — accessed 2026-09-27.
-- [Swift collections](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/) — accessed 2026-09-27.
+Original course example. [Collection Types](https://docs.swift.org/latest/documentation/the-swift-programming-language/collectiontypes/) and [ForEach](https://developer.apple.com/documentation/swiftui/foreach), checked 2026-12-21.

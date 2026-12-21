@@ -1,26 +1,46 @@
 import SwiftUI
-struct Stop: Identifiable {
-    let id = UUID()
-    var name: String
-    var accessible: Bool
+
+struct Request: Identifiable {
+    let id: Int
+    var title: String
+    let minutes: Int
 }
+
 struct ContentView: View {
-    @State private var stops = [Stop(name: "North", accessible: true), Stop(name: "South", accessible: false)]
-    @State private var onlyAccessible = false
-    var visible: [Stop] { stops.filter { !onlyAccessible || $0.accessible } }
+    @State private var requests = [
+        Request(id: 41, title: "Wi-Fi", minutes: 12),
+        Request(id: 42, title: "Wi-Fi", minutes: 3),
+        Request(id: 43, title: "ID", minutes: 10)
+    ]
+    @State private var longOnly = false
+    @State private var longestFirst = false
+
+    private var rows: [Request] {
+        let matches = requests.filter { !longOnly || $0.minutes >= 10 }
+        return longestFirst ? matches.sorted { $0.minutes > $1.minutes } : matches
+    }
+
     var body: some View {
-        VStack {
-            Toggle("Accessible stops only", isOn: $onlyAccessible)
-            if visible.isEmpty { Text("No matching stops") }
-            List(visible) { stop in
-                HStack {
-                    Text(stop.name)
-                    Spacer()
-                    Button("Remove") { stops.removeAll { $0.id == stop.id } }
-                        .accessibilityLabel("Remove \(stop.name)")
+        let topics = Set(rows.map { $0.title })
+        let total = rows.map { $0.minutes }.reduce(0, +)
+        let desk = Dictionary(uniqueKeysWithValues: requests.map { ($0.id, $0.title) })
+        List {
+            Toggle("At least 10 minutes", isOn: $longOnly)
+            Toggle("Longest first", isOn: $longestFirst)
+            Text("Visible topics: \(topics.count) • Total wait: \(total) min")
+            Text("Ticket 42: \(desk[42] ?? "Closed")")
+            if rows.isEmpty {
+                Text(requests.isEmpty ? "Queue empty" : "No matches")
+            }
+            ForEach(rows) { row in
+                VStack(alignment: .leading) {
+                    Text("#\(row.id) • \(row.title) • \(row.minutes) min")
+                    Button("Close ticket \(row.id)") {
+                        requests.removeAll { $0.id == row.id }
+                    }
+                    .buttonStyle(.bordered)
                 }
             }
-            Button("Add North") { stops.append(Stop(name: "North", accessible: true)) }
-        }.padding()
+        }
     }
 }
