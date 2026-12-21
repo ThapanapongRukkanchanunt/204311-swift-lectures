@@ -108,3 +108,10 @@ if(isReleased('03')){
  await access('dist/images/week-03-course/campushelp-main.png');
  console.log('PASS: Week 03 released: 26 slides, 6 lab sections, 5 screenshot checkpoints, attributed tutorial assets.');
 }
+
+if(isLabReleased('05')){
+ const page=await readFile('dist/2027/week-05/lab/index.html','utf8');
+ const index=await readFile('dist/2027/labs/index.html','utf8');
+ assert.doesNotMatch(page,/class="draft"|ฉบับรอตรวจทาน/);
+ assert.ok(index.includes('Week 05 — '+lessons.find(l=>l.week==='05').labTitle+'</a></li>'));
+}
