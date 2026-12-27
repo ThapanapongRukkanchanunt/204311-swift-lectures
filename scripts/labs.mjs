@@ -2,7 +2,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {styleCaptureCallouts} from './lab-callouts.mjs';
 import {lessons} from './lessons.mjs';
 import {isLabReleased,lockedPage} from './availability.mjs';
-const approvedLabs=new Set(['03','04','05','06','07']);
+const approvedLabs=new Set(['01','02','03','04','05','06','07']);
 const labs=lessons.map(x=>[x.week,x.labTitle]);
 const shell=(title,body,back)=>`<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · CS 311</title><script type="module" src="/src/labs.js"></script><link rel="stylesheet" href="/src/labs.css"></head><body><a class="skip" href="#lab-main">ข้ามไปเนื้อหา</a><header><a href="${back}">204311 / SWIFT</a><span>ใบงานปฏิบัติการ</span></header><main id="lab-main">${body}</main><footer>CS 311 · Campus Life, But Smarter</footer></body></html>`;
 await mkdir('2027/labs',{recursive:true});
