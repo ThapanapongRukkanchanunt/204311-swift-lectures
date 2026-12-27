@@ -1,38 +1,954 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Week 07: Navigation and Cross-View Data Flow. Interactive CS 311 lecture."><title>Week 07 · Navigation and Cross-View Data Flow · CS 311</title><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="/src/style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Week 07: Navigation and Cross-View Data Flow. Interactive CS 311 lecture."><title>Week 07 · Navigation and Cross-View Data Flow · CS 311</title><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="/src/style.css"><style>.chat7 {font:20px/1.3 system-ui,sans-serif; color:#302c3c; text-align:left; --ink7:#442574; --line7:#dfd6ed}
+.chat7 [hidden]{display:none!important}
+.chat7 * {box-sizing:border-box}
+.chat7 button,.chat7 input {font:inherit; color:inherit; margin:0; min-width:0}
+.chat7 button {background:#fff; border:1px solid #6d3bc1; color:var(--ink7); border-radius:12px; min-height:44px; padding:7px 15px; font-weight:650; cursor:pointer}
+.chat7 button:enabled:hover {box-shadow:inset 0 0 0 2px #6d3bc1}
+.chat7 :focus-visible {outline:3px solid #6d3bc1; outline-offset:3px}
+.chat7 button:disabled {color:#655e73;background:#f0ecef;border-color:#dfd6ed;cursor:default}
+.chat7 .guide7 {font-size:22px;line-height:1.38;margin:0 0 16px}
+.chat7 .pair7 {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.chat7 .screen7,.chat7 .history7 {border:2px solid var(--line7);border-radius:22px;padding:16px 20px;background:white;min-width:0;display:flex;flex-direction:column; min-height:306px}
+.chat7 .screen7[data-tint=Mint] {background:#d9f2e8}
+.chat7 .bar7,.chat7 .history7>div:first-child {display:flex;align-items:center;gap:14px; min-height:44px; color:var(--ink7); font-size:24px}
+.chat7 .bar7 button,.chat7 .history7 button {font-size:18px}
+.chat7 .bar7>strong {margin-right:auto}
+.chat7 .bar7>button[disabled] {display:none}
+.chat7 .inbox7,.chat7 .room7,.chat7 .picker7 {display:flex;flex-direction:column;justify-content:center;gap:12px;flex:1;padding-top:10px}
+.chat7 .inbox7 button {display:flex;gap:16px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--line7)}
+.chat7 .inbox7 b {display:grid;place-items:center;background:#e9e0f7;color:#442574;width:48px;height:48px;border-radius:50%}
+.chat7 .inbox7 button+button b {background:#ffedcd;color:#74420a}
+.chat7 .inbox7 i {margin-left:auto;font-size:32px;font-style:normal}
+.chat7 .inbox7 small,.chat7 .alert7 small {display:block;font-size:17px;font-weight:450;color:#49424f}
+.chat7 .bubble7,.chat7 .sent7 {background:#e9e0f7;align-self:flex-start;padding:8px 14px;border-radius:15px 15px 15px 3px;overflow-wrap:anywhere;max-width:100%}
+.chat7 .sent7 {align-self:flex-end;border-radius:15px 15px 3px;background:var(--ink7);color:white}
+.chat7 form {display:flex;gap:10px;margin:6px 0 0}
+.chat7 form input {flex:1;border:1px solid #6d3bc1;padding:10px;background:white;border-radius:14px}
+.chat7 .picker7 {align-items:center}
+.chat7 button[aria-pressed=true],.chat7 button[data-op=save],.chat7 button[type=submit]:enabled {background:var(--ink7);color:white}
+.chat7 button[aria-pressed=true]::before{content:"✓ "}
+.chat7 .history7 {background:#f5f1fb;border-color:#dfd6ed}
+.chat7 .history7>div:first-child {justify-content:space-between}
+.chat7 .layers7 {display:flex;flex-direction:column;justify-content:flex-end;gap:4px;flex:1;padding:8px 0 6px;border-bottom:3px solid var(--ink7)}
+.chat7 .layers7>div {display:flex;align-items:center;justify-content:space-between;background:#e9e0f7;border:1px solid #6d3bc1;padding:4px 16px;color:var(--ink7);font-size:20px;font-weight:700;border-radius:8px}
+.chat7 .layers7 span {font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.chat7 .layers7>div:first-child {background:var(--ink7);color:white}
+.chat7 .layers7>div:first-child span {color:#ffe5ad}
+.chat7 .status7 {font-size:18px;line-height:1.25;margin-top:10px;min-height:46px}
+.chat7 .alert7 {display:flex;align-items:center;gap:26px;background:#ffedcd;border-radius:18px;padding:12px 18px;margin:15px 0 8px}
+.chat7 .alert7 button {text-align:left;padding:10px 20px}
+.chat7 .alert7 fieldset {margin:0;padding:0;border:none;min-width:0}
+.chat7 .alert7 legend {font-size:17px;font-weight:700;color:#74420a}
+.chat7 .alert7 label {display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:42px;margin-right:16px;font-size:19px}
+.chat7 .alert7 input {accent-color:#442574;width:20px;height:20px}
+.chat7 .privacy7 {color:#49424f;font-size:16px}
+.deck.enhanced #w07-retrieval .sources {margin-top:10px}
+@media(max-width:1000px){
+ body:not(.deck.enhanced) .chat7 .alert7 {align-items:stretch;flex-direction:column;gap:10px}
+ body:not(.deck.enhanced) .chat7 .bar7 {flex-wrap:wrap}
+}
+@media(max-width:790px){
+ body:not(.deck.enhanced) .chat7 .pair7 {grid-template-columns:1fr;gap:10px}
+ body:not(.deck.enhanced) .chat7 .pair7>div {min-height:0;padding:12px}
+ body:not(.deck.enhanced) .chat7 .alert7 label {margin-right:0;font-size:17px}
+ body:not(.deck.enhanced) .chat7 .alert7 input {flex:none}
+ body:not(.deck.enhanced) .chat7 .layers7>div {padding:5px 8px}
+ body:not(.deck.enhanced) .chat7 .layers7 span {font-size:12px}
+}
+@media print {.chat7 .live7{display:none}.chat7 .static7[hidden]{display:block!important}}
+
+.deck.enhanced #w07-retrieval .slide-inner {padding-block:24px}
+.deck.enhanced #w07-retrieval h2 {margin-bottom:14px}
+.deck.enhanced #w07-retrieval .guide7 {margin-bottom:12px}
+
+.chat7 .store7 {display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;border:0;border-top:1px solid #dfd6ed;min-width:0;padding:5px 0 0;margin:9px 0 0;font-size:17px}
+.chat7 .store7 legend {float:left;font-weight:650;padding:0;color:#442574}
+.chat7 .store7 label {display:flex;align-items:center;gap:5px;cursor:pointer;min-height:36px}
+.chat7 .store7 input {accent-color:#442574;width:19px;height:19px;flex:none}
+.chat7 .layers7 .draftMark7 {margin:0 auto 0 10px;padding:2px 9px;border-radius:8px;background:#ffedcd;color:#74420a;font-size:15px}
+.chat7 .tip7 {margin:14px 0 9px;padding:13px 16px;background:#d9f2e8;color:#175a44;border-radius:12px}
+.chat7 .inbox7 button {padding-block:9px}
+.chat7 .room7 {gap:8px}
+@media(max-width:790px){
+  body:not(.deck.enhanced) .chat7 .store7 legend {width:100%}
+  body:not(.deck.enhanced) .chat7 .layers7>div {flex-wrap:wrap}
+}
+
+
+.chat7 .swift7 [data-code] {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0 0}
+.chat7 .swift7 [data-code]>div {background:#302c3c; border-radius:14px; color:#fffbf3; padding:11px 18px; min-width:0; font-size:18px}
+.chat7 .swift7 strong {display:block; color:#ffe5ad; margin-bottom:5px; font-size:19px}
+.chat7 .swift7 code {display:block; background:none; color:#fff; font:19px/1.32 Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; padding:0; margin:0}
+.chat7 .swift7 mark {background:#d9f2e8; color:#175a44; font-weight:700; border-radius:3px}
+.chat7 .swift7 code+div {margin-top:9px;line-height:1.28}
+.deck.enhanced :is(#w07-retrieval,#w07-tests) .slide-inner {padding-block:20px}
+.deck.enhanced :is(#w07-retrieval,#w07-tests) h2 {margin-bottom:9px;font-size:44px}
+.deck.enhanced :is(#w07-retrieval,#w07-tests) .guide7 {font-size:20px; margin-bottom:10px}
+.deck.enhanced :is(#w07-retrieval,#w07-tests) .sources {margin:6px 0 0}
+.deck.enhanced .chat7 .screen7,.deck.enhanced .chat7 .history7 {min-height:266px;padding:9px 16px}
+.deck.enhanced .chat7 .alert7 {margin:7px 0;padding:4px 12px;gap:18px}
+.deck.enhanced .chat7 .alert7 button {padding:4px 12px; font-size:18px}
+.deck.enhanced .chat7 .alert7 small {display:none}
+.deck.enhanced .chat7 .alert7 fieldset {display:flex;align-items:center}
+.deck.enhanced .chat7 .alert7 legend {float:left;margin-right:10px}
+.deck.enhanced .chat7 .alert7 label {font-size:17px;margin-right:10px}
+.deck.enhanced .chat7 .store7 {margin-top:4px; padding-top:3px}
+.deck.enhanced .chat7 .inbox7 {padding-top:4px;gap:6px}
+.deck.enhanced .chat7 .inbox7 button {padding-block:5px}
+.deck.enhanced .chat7 .layers7>div {padding-block:2px}
+.deck.enhanced .chat7 .status7 {min-height:24px;margin-top:6px}
+@media(max-width:1080px){body:not(.deck.enhanced) .chat7 .swift7 [data-code]{grid-template-columns:1fr}}
+@media print {.chat7 .swift7 [data-code][hidden]{display:grid!important}.swift7{print-color-adjust:exact}}
+
+
+.deck.enhanced .chat7 .swift7 [data-code] {min-height:178px}
+
+.chat7 .colors7 {margin:9px 0 4px;padding:7px 14px;border-radius:9px;background:#d9f2e8;color:#175a44;font-weight:650}
+.chat7 .swift7 [data-code] div+div:not(:last-child) {margin-top:4px}
+.chat7 .swift7 [data-code=push] strong+div,.chat7 .swift7 [data-code=replace] strong+div {margin-bottom:8px}
+.chat7 .screen7[data-tint=Cream] {background:#fffbf3}
+.deck.enhanced :is(#w07-colors,#w07-alerts) .slide-inner {padding-block:20px}
+.deck.enhanced :is(#w07-colors,#w07-alerts) h2 {margin-bottom:9px;font-size:44px}
+.deck.enhanced :is(#w07-colors,#w07-alerts) .guide7 {font-size:20px; margin-bottom:10px}
+.deck.enhanced :is(#w07-colors,#w07-alerts) .sources {margin:6px 0 0}
+
+
+.register7 .room7 {align-items:stretch;overflow-wrap:anywhere}
+.register7 input,.register7 select {display:block;font:inherit;width:100%;color:#302c3c;background:white;padding:8px;border:1px solid #6d3bc1;border-radius:10px}
+.register7 button[data-next]:enabled {background:#442574;color:white}
+.deck.enhanced #w07-register .slide-inner {padding-block:18px}
+.deck.enhanced #w07-register .guide7 {font-size:20px;margin:0 0 8px}
+.deck.enhanced #w07-register h2 {margin-bottom:8px}
+.reveal #w07-register-stack .steps7 .pile7 {min-height:219px}
+
+
+.register7 .pop7 {background:#ffedcd;color:#442574;border:0;border-radius:12px;padding:4px 16px;margin:8px 0;gap:4px 26px;font-size:19px}
+.register7 .pop7 input {padding:0}
+.register7 .status7 {overflow-wrap:anywhere}
+.register7 .swift7 [data-code]>div>div+div {margin-top:7px}
+.deck.enhanced #w07-register .sources {margin:6px 0 0}
+
+
+.register7 .extra7 {display:flex;align-items:center;gap:10px;font-size:18px}
+.register7 input[data-extra] {width:21px;height:21px;accent-color:#442574;padding:0}
+.register7 .layers7>div {padding-block:1px}
+.register7 .status7 {font-size:17px}
+</style></head>
 <body class="deck"><a class="skip" href="#main">Skip to lesson</a><header class="toolbar"><a class="brand" href="../../index.html">204311 <span>/ SWIFT</span></a><span class="lesson-label">W07 · NAVIGATION AND CROSS-VIEW DATA FLOW</span><nav aria-label="Lesson tools"><button id="overview" type="button">Overview</button><a href="reading.html" id="mode-link">Read</a><a href="../../downloads/week-07-offline.zip" download>Offline ↓</a></nav></header>
-<main id="main" class="reveal" tabindex="-1"><h1 class="sr-only">Week 07 Navigation and Cross-View Data Flow</h1><div class="slides"><section id="w07-title" class="" aria-labelledby="title-w07-title" data-time="3"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">01 / 18</span></p><h2 id="title-w07-title" tabindex="-1">Navigation and Cross-View Data Flow</h2><p class="lead">A request should keep its identity while users move between list, detail and editor.</p><p class="meta">W07-Lecture · 120 minutes<br>CLO 2, 3<br>Prerequisites: Identifiable collections and draft editing</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-objectives" class="" aria-labelledby="title-w07-objectives" data-time="3"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">02 / 18</span></p><h2 id="title-w07-objectives" tabindex="-1">Objectives and agenda</h2><ul><li>Match stack, tab and sheet patterns to user intent.</li><li>Trace data ownership across destinations.</li><li>Verify save, cancel and back-navigation behavior.</li></ul><p class="small">Concepts and predictions · case analysis · synthesis and exit ticket</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-retrieval" class="" aria-labelledby="title-w07-retrieval" data-time="4"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">03 / 18</span></p><h2 id="title-w07-retrieval" tabindex="-1">A decision before the code</h2><p class="prompt"><span>Discuss / predict</span>A detail view receives a copy of a request. Will editing it necessarily update the list?</p><p>Think individually, compare with a partner, then name the assumption behind your answer.</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-intent" class="illustrated" aria-labelledby="title-w07-intent" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">04 / 18</span></p><h2 id="title-w07-intent" tabindex="-1">Navigation begins with intent</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>Detail explores one item.</li><li>An editor performs a bounded task.</li><li>Top-level destinations represent distinct areas.</li></ul><p class="prompt"><span>Discuss / predict</span>Which destination belongs in a tab rather than a repeated push?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-compare" aria-label="The user’s intent suggests the navigation structure."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F50D.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Explore an item (new tab)"><img src="../../images/openmoji/1F50D.svg" alt="" width="112" height="112"></a><div><strong>Explore an item</strong><span>Open its detail</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270F.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Complete a task (new tab)"><img src="../../images/openmoji/270F.svg" alt="" width="112" height="112"></a><div><strong>Complete a task</strong><span>Open an editor</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9ED.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Change area (new tab)"><img src="../../images/openmoji/1F9ED.svg" alt="" width="112" height="112"></a><div><strong>Change area</strong><span>Choose a top-level destination</span></div></div></div><figcaption>The user’s intent suggests the navigation structure.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#magnify">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-stack" class="has-visual" aria-labelledby="title-w07-stack" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">05 / 18</span></p><h2 id="title-w07-stack" tabindex="-1">A stack preserves a path</h2><div class="visual-layout"><div class="visual-copy"><ul><li>The root remains the starting point.</li><li>A push adds a destination.</li><li>Back removes the current destination.</li></ul><p class="prompt"><span>Discuss / predict</span>Does going back mean deleting the record?</p></div><div class="visual-evidence"><div class="visual-gallery "><figure><a class="image-enlarge" href="https://commons.wikimedia.org/wiki/File%3AData_stack.svg" target="_blank" rel="noopener" aria-label="Original source: Data stack.svg (new tab)"><img src="../../images/lectures/w07-1.svg" alt="A stack with a Push arrow adding an item to the top and a Pop arrow removing the top item." decoding="async"></a><figcaption class="image-credit"><a href="https://commons.wikimedia.org/wiki/File%3AData_stack.svg" title="Data stack.svg">Boivie, based on Shrimp; refinements by Bobbo and Benjaminabel</a> · <a href="https://commons.wikimedia.org/wiki/File%3AData_stack.svg">Public domain</a><br>Unmodified. <a href="../../images/lectures/credits.html#w07-1.svg">Full credit</a></figcaption></figure></div><p class="image-caption">Push adds to the top. Pop removes the top. Navigation applies this idea to a path of destinations.</p></div></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-link" class="" aria-labelledby="title-w07-link" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">06 / 18</span></p><h2 id="title-w07-link" tabindex="-1">A small list-detail connection</h2><p class="code-label">Swift excerpt · see practice download for context</p><pre><code>NavigationStack {
-    List(requests) { item in
-        NavigationLink {
-            Text(item.title)
-        } label: {
-            Text(item.title)
+<main id="main" class="reveal" tabindex="-1"><h1 class="sr-only">Week 07 Navigation and Cross-View Data Flow</h1><div class="slides"><section id="w07-title" class="" aria-labelledby="title-w07-title" data-time="3"><div class="slide-inner"><p class="eyebrow">Instagram chat <span class="section-count">01 / 30</span></p><h2 id="title-w07-title" tabindex="-1">Instagram chat: where does Back take you?</h2><p class="lead">The chat list shows Mali and Ben. Tap Mali to open your conversation. Now tap Back. Which screen do you expect?</p><p>Moving between screens is <strong>navigation</strong>. We’ll design a small Instagram-style chat using fictional messages.</p><p class="meta">W07-Lecture · 120 minutes · App development (CLO 2) · Teamwork (CLO 3)</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-objectives" class="" aria-labelledby="title-w07-objectives" data-time="3"><div class="slide-inner"><p class="eyebrow">Instagram chat <span class="section-count">02 / 30</span></p><h2 id="title-w07-objectives" tabindex="-1">What should happen after a tap?</h2><ul><li>From the chat list, open Mali, choose a background, then return to Mali. Decide whether Ben should see the same color.</li><li>Type “Lunch?” to Mali and leave without sending. Work out where to keep that text so it comes back only for Mali.</li><li>Tap a message alert from Ben while talking to Mali. Test how to make Back from Ben return to the chat list.</li><li>Complete a three-page registration form. Return to the starting screen in one action.</li></ul><p class="prompt"><span>Discuss / predict</span>Which checks need you to look at the text as well as the screen?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section>
+<section id="w07-stack" class="" aria-labelledby="title-w07-stack" data-time="4"><div class="slide-inner"><p class="eyebrow">Instagram chat <span class="section-count">03 / 30</span></p><h2 id="title-w07-stack" tabindex="-1">One chat above the list</h2><div class="trace7"><p>Imagine a pile of screens called a <strong>stack</strong>. Read each pile from the bottom up. You see the top screen.</p><ol class="steps7 count7-3 depth7-2"><li><strong class="action7"><b>1</b>Start</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">The chat list stays at the bottom. This starting screen is the <strong>root</strong>.</span></li><li><strong class="action7"><b>2</b>Tap Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Add Mali above Chats. Adding a screen is a <strong>push</strong>.</span></li><li><strong class="action7"><b>3</b>Tap Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Remove Mali. Taking off the top screen is a <strong>pop</strong>.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>Tap Ben, then Back. Which screen gets removed? What stays at the bottom?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-retrieval" class="" aria-labelledby="title-w07-retrieval" data-time="5"><div class="slide-inner"><p class="eyebrow">Open a conversation <span class="section-count">04 / 30</span></p><h2 id="title-w07-retrieval" tabindex="-1">Try it: what will Back reveal?</h2><div class="chat7" data-example="all" data-prevent-swipe>
+  <p class="guide7">Open <b>Mali → Background → Back</b>. Tap Ben’s notification. Back removes the top page.</p>
+  <div class="live7" hidden>
+    <div class="pair7">
+      <div class="screen7">
+        <div class="bar7">
+          <button type="button" data-op="back" aria-label="Back">‹ Back</button>
+          <strong tabindex="-1" data-page>Chats</strong>
+          <button type="button" data-op="picker">Background</button>
+        </div>
+        <div class="inbox7">
+          <button type="button" data-op="Mali"><b>M</b><span>Mali<small>Lunch today?</small></span><i aria-hidden="true">›</i></button>
+          <button type="button" data-op="Ben"><b>B</b><span>Ben<small>Are you free?</small></span><i aria-hidden="true">›</i></button>
+        </div>
+        <div class="room7" hidden>
+          <span class="bubble7"></span>
+          <span class="sent7" hidden></span>
+          <form><input aria-label="Message draft" maxlength="36" placeholder="Type a draft…"><button type="submit">Send</button></form>
+        </div>
+        <div class="picker7" hidden>
+          <strong>Chat background</strong>
+          <div><button type="button" data-op="Cream">Cream</button> <button type="button" data-op="Mint">Mint</button></div>
+          <div><button type="button" data-op="save">Save</button> <button type="button" data-op="cancel">Cancel</button></div>
+        </div>
+        <fieldset class="store7" >
+          <legend>Store unsent drafts in</legend>
+          <label><input type="radio" name="owner7-all" value="page" > ChatPage</label>
+          <label><input type="radio" name="owner7-all" value="list" checked> Chat list</label>
+        </fieldset>
+        <fieldset class="store7 scope7" hidden>
+          <legend>Background for</legend>
+          <label><input type="radio" name="scope7-all" value="shared" checked> All chats</label>
+          <label><input type="radio" name="scope7-all" value="person"> Each person</label>
+        </fieldset>
+      </div>
+      <div class="history7">
+        <div><strong>Navigation stack</strong><button type="button" data-op="reset">Reset</button></div>
+        <div class="layers7" aria-label="Pages from top to bottom" role="group"></div>
+        <div class="status7" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <div class="alert7" >
+      <button type="button" data-op="alert"><span>Open Ben’s notification</span><small>Ben · Are you free?</small></button>
+      <fieldset><legend>When you open the notification</legend>
+        <label><input type="radio" name="route7-all" value="push" checked> Add chat on top</label>
+        <label><input type="radio" name="route7-all" value="replace"> Replace pages above Chats</label>
+      </fieldset>
+    </div>
+    <div class="colors7" hidden></div>
+    <div class="privacy7">JavaScript simulation · Local messages only · Highlighted SwiftUI excerpts show what changes.</div>
+  </div>
+  <div class="static7">Chats → Mali → Background puts the picker on top. Back reveals Mali. Adding Ben above Mali makes Back reveal Mali. Replacing the path with Ben makes Back reveal Chats. A draft stored in ChatPage disappears when Back removes that chat. A draft stored by person in Chats survives because Chats stays on the stack. Save Mint in Mali’s chat. With a shared color Ben also sees Mint. With separate colors Ben keeps Cream until you change his color.</div>
+  <div class="swift7" aria-label="SwiftUI excerpts" aria-live="polite">
+  <div data-code="page">
+    <div>
+      <strong>SwiftUI · Chat list</strong>
+      <code><mark>ChatPage()</mark></code>
+      <div>The list opens a new page. Each chat starts with empty text.</div>
+    </div>
+    <div>
+      <strong>ChatPage · owns the draft</strong>
+      <code><mark>@State private var draft = ""</mark>
+TextField("Message", text: $draft)</code>
+      <div><b>@State</b> keeps text for this page’s lifetime. Removing the page removes its text.</div>
+    </div>
+  </div>
+  <div data-code="list">
+    <div>
+      <strong>SwiftUI · Chat list owns the drafts</strong>
+      <code><mark>@State private var drafts: [Int: String] = [:]</mark>
+ChatPage(<mark>draft: Binding(</mark>
+    <mark>get: { drafts[id] ?? "" },</mark>
+    <mark>set: { drafts[id] = $0 }</mark>
+<mark>))</mark></code>
+    </div>
+    <div>
+      <strong>ChatPage · edits one draft</strong>
+      <code><mark>@Binding var draft: String</mark>
+TextField("Message", text: $draft)</code>
+      <div><b>@Binding</b> connects to the draft for one chat number (<b>id</b>). <b>get</b> reads its text or starts empty. <b>set</b> writes the new text (<b>$0</b>).</div>
+    </div>
+  </div>
+<div data-code="push">
+    <div>
+      <strong>SwiftUI · Add the sender on top</strong>
+      <code>@State private var path: [Route] = []
+
+func openAlert(_ id: Int) {
+    <mark>path.append(.chat(id))</mark>
+}</code>
+    </div>
+    <div>
+      <strong>What happens when you tap?</strong>
+      <div><code>NavigationStack(path: $path) { … }</code>The path lists screens above Chats. Each Route names a screen. <b>id</b> is the sender’s chat number.</div>
+      <div><b>append</b> keeps the earlier pages. Back reveals the page you left.</div>
+    </div>
+  </div><div data-code="replace">
+    <div>
+      <strong>SwiftUI · Replace the path</strong>
+      <code>@State private var path: [Route] = []
+
+func openAlert(_ id: Int) {
+    <mark>path = [.chat(id)]</mark>
+}</code>
+    </div>
+    <div>
+      <strong>What happens when you tap?</strong>
+      <div><code>NavigationStack(path: $path) { … }</code>The path lists screens above Chats. Each Route names a screen. <b>id</b> is the sender’s chat number.</div>
+      <div><b>=</b> replaces every entry with just the sender’s chat. Back reveals Chats.</div>
+    </div>
+  </div><div data-code="shared">
+  <div>
+    <strong>SwiftUI · One value for all chats</strong>
+    <code><mark>@State private var color: ChatColor = .cream</mark>
+
+BackgroundPage(background: <mark>$color</mark>)</code>
+  </div>
+  <div>
+    <strong>BackgroundPage · Save</strong>
+    <code>@Binding var background: ChatColor
+Button("Save") { background = preview }</code>
+    <div>The <b>binding</b> lets Save change the shared color. Mali and Ben both read it.</div>
+  </div>
+</div>
+<div data-code="person">
+  <div>
+    <strong>SwiftUI · One value per chat number</strong>
+    <code><mark>@State private var colors: [Int: ChatColor] = [:]</mark>
+BackgroundPage(background: <mark>Binding(</mark>
+    <mark>get: { colors[id] ?? .cream },</mark>
+    <mark>set: { colors[id] = $0 }</mark>
+<mark>))</mark></code>
+  </div>
+  <div>
+    <strong>BackgroundPage · Same Save action</strong>
+    <code>@Binding var background: ChatColor
+Button("Save") { background = preview }</code>
+    <div>The link carries the chat number (<b>id</b>) to the picker. <b>get</b> reads its color or Cream. <b>set</b> changes only that entry.</div>
+  </div>
+</div></div>
+</div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple · Navigation stack</a></p></div></section>
+<section id="w07-link" class="" aria-labelledby="title-w07-link" data-time="4"><div class="slide-inner"><p class="eyebrow">Open a conversation <span class="section-count">05 / 30</span></p><h2 id="title-w07-link" tabindex="-1">Turn each name into a link</h2><p><code>chats</code> contains Mali and Ben. <code>List</code> makes one row per chat. A tappable link (<code>NavigationLink</code>) shows the name and opens our conversation screen (<code>ChatPage</code>).</p><div class="codeTrace7"><div><p class="code-label">SwiftUI · NavigationStack keeps the chat list below the open chat.</p><pre><code>NavigationStack {
+    List(chats) { chat in
+        NavigationLink(chat.name) {
+            ChatPage(name: chat.name)
         }
     }
-    .navigationTitle(&quot;Requests&quot;)
-}</code></pre><p class="prompt"><span>Discuss / predict</span>Which part establishes the hierarchy?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-sheet" class="illustrated" aria-labelledby="title-w07-sheet" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">07 / 18</span></p><h2 id="title-w07-sheet" tabindex="-1">A sheet presents a bounded task</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>Open an editor from the current context.</li><li>Provide explicit Save and Cancel actions.</li><li>Choose what dismissal means.</li></ul><p class="prompt"><span>Discuss / predict</span>If a user swipes the sheet away, should that save?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-compare" aria-label="A temporary editor needs an explicit exit policy."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4BE.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Save (new tab)"><img src="../../images/openmoji/1F4BE.svg" alt="" width="112" height="112"></a><div><strong>Save</strong><span>Commit the accepted draft</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/21A9.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Cancel / dismiss (new tab)"><img src="../../images/openmoji/21A9.svg" alt="" width="112" height="112"></a><div><strong>Cancel / dismiss</strong><span>Apply the chosen discard policy</span></div></div></div><figcaption>A temporary editor needs an explicit exit policy.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#save">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-map" class="illustrated" aria-labelledby="title-w07-map" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">08 / 18</span></p><h2 id="title-w07-map" tabindex="-1">Ownership across screens</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>List owner stores records.</li><li>Detail identifies the selected record.</li><li>Editor owns temporary draft input.</li><li>A commit writes back to the owner.</li></ul><p class="prompt"><span>Discuss / predict</span>Where would two competing saved copies appear?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-flow" aria-label="Temporary editor input returns through a deliberate commit."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F5C4.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: List owner (new tab)"><img src="../../images/openmoji/1F5C4.svg" alt="" width="112" height="112"></a><div><strong>List owner</strong><span>Owns saved records</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3F7.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Detail (new tab)"><img src="../../images/openmoji/1F3F7.svg" alt="" width="112" height="112"></a><div><strong>Detail</strong><span>Selects one identity</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270F.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Editor (new tab)"><img src="../../images/openmoji/270F.svg" alt="" width="112" height="112"></a><div><strong>Editor</strong><span>Owns a draft, commits to owner</span></div></div></div><figcaption>Temporary editor input returns through a deliberate commit.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#cabinet">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-prediction" class="" aria-labelledby="title-w07-prediction" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">09 / 18</span></p><h2 id="title-w07-prediction" tabindex="-1">Cancel prediction</h2><ul><li>Saved title: Library</li><li>Editor draft: IT help</li><li>Dismiss without Save</li><li>Reopen editor</li></ul><p class="prompt"><span>Discuss / predict</span>Which title should appear in the list and the fresh draft?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-commit" class="" aria-labelledby="title-w07-commit" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">10 / 18</span></p><h2 id="title-w07-commit" tabindex="-1">An explicit commit boundary</h2><p class="code-label">Swift excerpt · see practice download for context</p><pre><code>func commit(id: UUID, title: String) {
-    guard let index = requests.firstIndex(
-        where: { $0.id == id }
-    ) else { return }
-    requests[index].title = title
-}</code></pre><p class="prompt"><span>Discuss / predict</span>What happens if the record disappears before Save?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-route" class="illustrated" aria-labelledby="title-w07-route" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">11 / 18</span></p><h2 id="title-w07-route" tabindex="-1">Routes should carry stable references</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>An ID can identify a destination record.</li><li>Resolve current data when displaying it.</li><li>Handle a missing ID.</li></ul><p class="prompt"><span>Discuss / predict</span>Why avoid putting an entire large model into a path?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-flow" aria-label="A stable reference connects navigation to current data."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3F7.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Route (new tab)"><img src="../../images/openmoji/1F3F7.svg" alt="" width="112" height="112"></a><div><strong>Route</strong><span>Carries a record ID</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F50D.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Lookup (new tab)"><img src="../../images/openmoji/1F50D.svg" alt="" width="112" height="112"></a><div><strong>Lookup</strong><span>Find the current record</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4F1.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Destination (new tab)"><img src="../../images/openmoji/1F4F1.svg" alt="" width="112" height="112"></a><div><strong>Destination</strong><span>Show data or a missing state</span></div></div></div><figcaption>A stable reference connects navigation to current data.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#tag">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-patterns" class="illustrated" aria-labelledby="title-w07-patterns" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">12 / 18</span></p><h2 id="title-w07-patterns" tabindex="-1">Tabs, stacks and sheets can coexist</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>Tabs choose major app areas.</li><li>A stack drills into one area.</li><li>A sheet handles a temporary task.</li></ul><p class="prompt"><span>Discuss / predict</span>Where would Settings, Request detail and Add request fit?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-compare" aria-label="Different navigation patterns can serve different levels."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9ED.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Tabs (new tab)"><img src="../../images/openmoji/1F9ED.svg" alt="" width="112" height="112"></a><div><strong>Tabs</strong><span>Requests and Settings</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4DA.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Stack (new tab)"><img src="../../images/openmoji/1F4DA.svg" alt="" width="112" height="112"></a><div><strong>Stack</strong><span>Requests, then one detail</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270F.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Sheet (new tab)"><img src="../../images/openmoji/270F.svg" alt="" width="112" height="112"></a><div><strong>Sheet</strong><span>Add a request, then return</span></div></div></div><figcaption>Different navigation patterns can serve different levels.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#compass">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-defect" class="" aria-labelledby="title-w07-defect" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">13 / 18</span></p><h2 id="title-w07-defect" tabindex="-1">Back is not an undo operation</h2><ul><li>The editor binds directly to saved data.</li><li>Typing changes the record immediately.</li><li>Back removes only the screen.</li></ul><p class="prompt"><span>Discuss / predict</span>What must change if the product promises Cancel?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-empty" class="" aria-labelledby="title-w07-empty" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">14 / 18</span></p><h2 id="title-w07-empty" tabindex="-1">Missing and empty destinations</h2><ul><li>An empty list can still offer Add.</li><li>A deleted record needs a safe destination.</li><li>A failed lookup should not crash.</li></ul><p class="prompt"><span>Discuss / predict</span>What should an old link to a deleted request display?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-tests" class="" aria-labelledby="title-w07-tests" data-time="6"><div class="slide-inner"><p class="eyebrow">Concept and reasoning <span class="section-count">15 / 18</span></p><h2 id="title-w07-tests" tabindex="-1">Navigation evidence is a sequence</h2><ul><li>Open detail, then Back.</li><li>Edit, Cancel, reopen.</li><li>Edit, Save, revisit from the list.</li><li>Delete, then try an old route.</li></ul><p class="prompt"><span>Discuss / predict</span>Why is one final screenshot insufficient for every behavior?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-case" class="" aria-labelledby="title-w07-case" data-time="28"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">16 / 18</span></p><h2 id="title-w07-case" tabindex="-1">Case analysis</h2><p class="lead">A team has separate copies of the request array in its list and detail screens.</p><ul><li>Draw the owner and all readers/writers.</li><li>Design one edit-and-cancel sequence.</li><li>Specify a missing-record recovery screen.</li></ul><p class="prompt"><span>Discuss / predict</span>Compare two defensible designs. What evidence would distinguish them?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-summary" class="" aria-labelledby="title-w07-summary" data-time="5"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">17 / 18</span></p><h2 id="title-w07-summary" tabindex="-1">Summary and lab connection</h2><ul><li>Match stack, tab and sheet patterns to user intent.</li><li>Trace data ownership across destinations.</li><li>Verify save, cancel and back-navigation behavior.</li></ul><p class="download-links"><a href="../../downloads/week-07-practice.zip" download>Practice source ↓</a> · <a href="lab/">Lab sheet</a></p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section>
-<section id="w07-exit" class="" aria-labelledby="title-w07-exit" data-time="5"><div class="slide-inner"><p class="eyebrow">W07 · Navigation and Cross-View Data Flow <span class="section-count">18 / 18</span></p><h2 id="title-w07-exit" tabindex="-1">Exit ticket</h2><ul><li>Choose stack or sheet for a request editor and justify it.</li><li>Explain why Cancel fails with immediate mutation.</li><li>Give a navigation test with deleted or missing data.</li></ul><p class="small">Individual formative evidence. Use the instructor's collection method.</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple navigation</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple sheet</a></p></div></section></div></main>
-<footer class="navigation"><span id="chapter-label">Week 07</span><span id="position" role="status" aria-live="polite">1 / 18</span><div><button id="previous" type="button" aria-label="Previous slide">← Previous</button><button id="next" type="button" aria-label="Next slide">Next →</button></div></footer><div class="course-progress" aria-hidden="true"><i></i></div>
-<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-heading"><h2 id="contents-title">Week 07 overview</h2><button id="close-overview" type="button">Close</button></div><p>Use ← → or Previous / Next to reveal points, then change slides. Read shows all content together at a comfortable text size.</p><ol><li><a href="#/w07-title">01 · Navigation and Cross-View Data Flow</a></li><li><a href="#/w07-objectives">02 · Objectives and agenda</a></li><li><a href="#/w07-retrieval">03 · A decision before the code</a></li><li><a href="#/w07-intent">04 · Navigation begins with intent</a></li><li><a href="#/w07-stack">05 · A stack preserves a path</a></li><li><a href="#/w07-link">06 · A small list-detail connection</a></li><li><a href="#/w07-sheet">07 · A sheet presents a bounded task</a></li><li><a href="#/w07-map">08 · Ownership across screens</a></li><li><a href="#/w07-prediction">09 · Cancel prediction</a></li><li><a href="#/w07-commit">10 · An explicit commit boundary</a></li><li><a href="#/w07-route">11 · Routes should carry stable references</a></li><li><a href="#/w07-patterns">12 · Tabs, stacks and sheets can coexist</a></li><li><a href="#/w07-defect">13 · Back is not an undo operation</a></li><li><a href="#/w07-empty">14 · Missing and empty destinations</a></li><li><a href="#/w07-tests">15 · Navigation evidence is a sequence</a></li><li><a href="#/w07-case">16 · Case analysis</a></li><li><a href="#/w07-summary">17 · Summary and lab connection</a></li><li><a href="#/w07-exit">18 · Exit ticket</a></li></ol></dialog>
-<noscript><p class="no-script">Reading mode is available without JavaScript. All core explanations and examples are below; prediction answers open with their disclosure controls.</p></noscript><script type="module" src="/src/main.js"></script></body></html>
+}</code></pre></div><div class="trace7"><ol class="steps7 count7-2 depth7-2"><li><strong class="action7"><b>1</b>Tap Ben</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Ben</span><span class="layer7">Chats</span></span><span class="note7">Ben covers Chats.</span></li><li><strong class="action7"><b>2</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Ben’s page closes.</span></li></ol></div></div><p class="prompt"><span>Discuss / predict</span>Tap Ben. Which name goes into ChatPage? What does Back reveal?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/navigationlink">Apple · NavigationLink</a></p></div></section>
+<section id="w07-intent" class="" aria-labelledby="title-w07-intent" data-time="4"><div class="slide-inner"><p class="eyebrow">Open a conversation <span class="section-count">06 / 30</span></p><h2 id="title-w07-intent" tabindex="-1">Can we put a third screen on top?</h2><div class="trace7"><p>The top page is visible. Opening a link adds one page (a <strong>push</strong>). Back removes just the top page (a <strong>pop</strong>).</p><ol class="steps7 count7-5 depth7-3"><li><strong class="action7"><b>1</b>Start</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">The list shows Mali and Ben.</span></li><li><strong class="action7"><b>2</b>Tap Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Mali’s chat covers the list.</span></li><li><strong class="action7"><b>3</b>Background</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">The color picker covers Mali.</span></li><li><strong class="action7"><b>4</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Remove the picker. Mali reappears.</span></li><li><strong class="action7"><b>5</b>Back again</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Remove Mali. The list reappears.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>How many times must you tap Back to reach Chats from Background?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-more" class="" aria-labelledby="title-w07-more" data-time="4"><div class="slide-inner"><p class="eyebrow">Open a conversation <span class="section-count">07 / 30</span></p><h2 id="title-w07-more" tabindex="-1">Add a link inside Mali’s chat</h2><p>The chat list already has Mali’s page on top. Inside that page, a second link (<code>NavigationLink</code>) opens a screen for choosing a background. Both links use the same pile of screens (<code>NavigationStack</code>).</p><div class="codeTrace7"><div><p class="code-label">SwiftUI · VStack arranges the text and link vertically on one screen.</p><pre><code>VStack {
+    Text(&quot;Chat with Mali&quot;)
+    NavigationLink(&quot;Background&quot;) {
+        BackgroundPage()
+    }
+}</code></pre></div><div class="trace7"><ol class="steps7 count7-2 depth7-3"><li><strong class="action7"><b>1</b>Background</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">The picker opens.</span></li><li><strong class="action7"><b>2</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Mali reappears.</span></li></ol></div></div><p class="prompt"><span>Discuss / predict</span>Tap Background, then Back. Which line of text becomes visible again?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationlink">Apple · NavigationLink</a></p></div></section>
+<section id="w07-patterns" class="illustrated" aria-labelledby="title-w07-patterns" data-time="3"><div class="slide-inner"><p class="eyebrow">Open a conversation <span class="section-count">08 / 30</span></p><h2 id="title-w07-patterns" tabindex="-1">Three choices inside one chat app</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>Switch between Home and Chats using a button for each main area. That button is a tab.</li><li>From Chats, open Mali and then Background. The screens form a stack. Back removes the top screen.</li><li>To preview one color over Background, open a temporary panel called a sheet. Close it to see Background again.</li></ul><p class="prompt"><span>Discuss / predict</span>Which choice lets you compare a color and return to the same picker?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-compare" aria-label="Each choice serves a different purpose."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F9ED.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Tab (new tab)"><img src="../../images/openmoji/1F9ED.svg" alt="" width="112" height="112"></a><div><strong>Tab</strong><span>Switch to Chats</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F4DA.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Stack (new tab)"><img src="../../images/openmoji/1F4DA.svg" alt="" width="112" height="112"></a><div><strong>Stack</strong><span>Open Mali, then Background</span></div></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270F.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Sheet (new tab)"><img src="../../images/openmoji/270F.svg" alt="" width="112" height="112"></a><div><strong>Sheet</strong><span>Preview the color</span></div></div></div><figcaption>Each choice serves a different purpose.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#compass">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple · Sheet</a></p></div></section>
+<section id="w07-sheet" class="" aria-labelledby="title-w07-sheet" data-time="4"><div class="slide-inner"><p class="eyebrow">Preview and save <span class="section-count">09 / 30</span></p><h2 id="title-w07-sheet" tabindex="-1">Try a color without changing the chat</h2><div class="trace7"><p>Mali’s chat uses Cream. Preview opens a temporary panel (a <strong>sheet</strong>) over Background. The panel leaves the stack of pages in place.</p><ol class="steps7 count7-4 depth7-3"><li><strong class="action7"><b>1</b>Background</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Open the color picker from Mali.</span></li><li><strong class="action7"><b>2</b>Preview</strong><span class="pile7"><span class="overlay7">Sheet · Mint</span><span class="layer7 top7"><small>Under sheet</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Try Mint. Only Save applies it.</span></li><li><strong class="action7"><b>3</b>Swipe down</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Close the panel without saving.</span></li><li><strong class="action7"><b>4</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Remove Background. Mali still uses Cream.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>Swipe down, then tap Back from Background. Which color should Mali’s chat use?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple · Sheet</a></p></div></section>
+<section id="w07-commit" class="" aria-labelledby="title-w07-commit" data-time="4"><div class="slide-inner"><p class="eyebrow">Preview and save <span class="section-count">10 / 30</span></p><h2 id="title-w07-commit" tabindex="-1">What should Save copy?</h2><p>The chat uses Cream (<code>background</code>). A preview panel edits a temporary copy (<code>preview</code>) now set to Mint. Setting <code>showPreview</code> to false closes the panel.</p><p class="code-label">SwiftUI · The equals sign assigns the value on the right to the name on the left.</p><pre><code>Button(&quot;Save&quot;) {
+    background = preview
+    showPreview = false
+}
+Button(&quot;Cancel&quot;) {
+    showPreview = false
+}</code></pre><p class="prompt"><span>Discuss / predict</span>Which line changes the chat color? What color remains after Cancel?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)">Apple · Sheet</a> · <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section>
+<section id="w07-global" class="" aria-labelledby="title-w07-global" data-time="3"><div class="slide-inner"><p class="eyebrow">Background data flow <span class="section-count">11 / 30</span></p><h2 id="title-w07-global" tabindex="-1">One color for every conversation</h2><ul><li>Mali and Ben both start with Cream. Open Mali → Background and save Mint.</li><li>The chat list remembers one color. A value SwiftUI keeps for a view is called state.</li><li>Both conversations read that same value. Open Ben and you will see Mint too.</li></ul><p class="code-label">SwiftUI excerpts · $color lets the picker update the shared color.</p><pre><code>@State private var color: ChatColor = .cream
+BackgroundPage(background: $color)</code></pre><p class="prompt"><span>Discuss / predict</span>If Ben changes the color to Cream, what will Mali see?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a> · <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-color-question" class="" aria-labelledby="title-w07-color-question" data-time="2"><div class="slide-inner"><p class="eyebrow">Background data flow <span class="section-count">12 / 30</span></p><h2 id="title-w07-color-question" tabindex="-1">Can Mali use Mint while Ben keeps Cream?</h2><ul><li>The picker currently saves one shared color. The next Save overwrites it for everyone.</li><li>The new rule is to remember a separate color for each conversation, even after Back removes the picker.</li><li>Mali has chat number 1. Ben has number 2. Their rows can move when a message arrives.</li></ul><p class="prompt"><span>Discuss / predict</span>Where should we keep the colors? What should travel to Background so Save changes only Mali?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section>
+<section id="w07-per-chat" class="" aria-labelledby="title-w07-per-chat" data-time="3"><div class="slide-inner"><p class="eyebrow">Background data flow <span class="section-count">13 / 30</span></p><h2 id="title-w07-per-chat" tabindex="-1">Carry the chat number to Background</h2><p>Keep colors in the chat list. A <strong>dictionary</strong> pairs each chat number (<code>id</code>) with its color. Save changes just that entry.</p><p class="code-label">SwiftUI excerpts · ChatColor offers Cream and Mint. The picker sends its preview back on Save.</p><pre><code>// Chat list
+@State private var colors: [Int: ChatColor] = [:]
+// ChatPage
+NavigationLink(&quot;Background&quot;, value: Route.background(id))
+// Read and write one entry in the list
+let current = colors[id] ?? .cream
+colors[id] = preview</code></pre><p class="prompt"><span>Discuss / predict</span>Save Mint for Mali (1). Ben (2) has no entry. Which color does Ben read?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a> · <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-colors" class="" aria-labelledby="title-w07-colors" data-time="3"><div class="slide-inner"><p class="eyebrow">Background data flow <span class="section-count">14 / 30</span></p><h2 id="title-w07-colors" tabindex="-1">Try both ways to store a background</h2><div class="chat7" data-example="color" data-prevent-swipe>
+  <p class="guide7">Open <b>Mali → Background</b>. Save Mint, go Back and check Ben. Switch to <b>Each person</b> and repeat. Each version starts with Cream.</p>
+  <div class="live7" hidden>
+    <div class="pair7">
+      <div class="screen7">
+        <div class="bar7">
+          <button type="button" data-op="back" aria-label="Back">‹ Back</button>
+          <strong tabindex="-1" data-page>Chats</strong>
+          <button type="button" data-op="picker">Background</button>
+        </div>
+        <div class="inbox7">
+          <button type="button" data-op="Mali"><b>M</b><span>Mali<small>Lunch today?</small></span><i aria-hidden="true">›</i></button>
+          <button type="button" data-op="Ben"><b>B</b><span>Ben<small>Are you free?</small></span><i aria-hidden="true">›</i></button>
+        </div>
+        <div class="room7" hidden>
+          <span class="bubble7"></span>
+          <span class="sent7" hidden></span>
+          <form><input aria-label="Message draft" maxlength="36" placeholder="Type a draft…"><button type="submit">Send</button></form>
+        </div>
+        <div class="picker7" hidden>
+          <strong>Chat background</strong>
+          <div><button type="button" data-op="Cream">Cream</button> <button type="button" data-op="Mint">Mint</button></div>
+          <div><button type="button" data-op="save">Save</button> <button type="button" data-op="cancel">Cancel</button></div>
+        </div>
+        <fieldset class="store7" hidden>
+          <legend>Store unsent drafts in</legend>
+          <label><input type="radio" name="owner7-color" value="page" > ChatPage</label>
+          <label><input type="radio" name="owner7-color" value="list" checked> Chat list</label>
+        </fieldset>
+        <fieldset class="store7 scope7" >
+          <legend>Background for</legend>
+          <label><input type="radio" name="scope7-color" value="shared" checked> All chats</label>
+          <label><input type="radio" name="scope7-color" value="person"> Each person</label>
+        </fieldset>
+      </div>
+      <div class="history7">
+        <div><strong>Navigation stack</strong><button type="button" data-op="reset">Reset</button></div>
+        <div class="layers7" aria-label="Pages from top to bottom" role="group"></div>
+        <div class="status7" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <div class="alert7" hidden>
+      <button type="button" data-op="alert"><span>Open Ben’s notification</span><small>Ben · Are you free?</small></button>
+      <fieldset><legend>When you open the notification</legend>
+        <label><input type="radio" name="route7-color" value="push" checked> Add chat on top</label>
+        <label><input type="radio" name="route7-color" value="replace"> Replace pages above Chats</label>
+      </fieldset>
+    </div>
+    <div class="colors7" ></div>
+    <div class="privacy7">JavaScript simulation · Local messages only · Highlighted SwiftUI excerpts show what changes.</div>
+  </div>
+  <div class="static7">Save Mint in Mali’s chat. With a shared color Ben also sees Mint. With separate colors Ben keeps Cream until you change his color.</div>
+  <div class="swift7" aria-label="SwiftUI excerpts" aria-live="polite"><div data-code="shared">
+  <div>
+    <strong>SwiftUI · One value for all chats</strong>
+    <code><mark>@State private var color: ChatColor = .cream</mark>
+
+BackgroundPage(background: <mark>$color</mark>)</code>
+  </div>
+  <div>
+    <strong>BackgroundPage · Save</strong>
+    <code>@Binding var background: ChatColor
+Button("Save") { background = preview }</code>
+    <div>The <b>binding</b> lets Save change the shared color. Mali and Ben both read it.</div>
+  </div>
+</div>
+<div data-code="person">
+  <div>
+    <strong>SwiftUI · One value per chat number</strong>
+    <code><mark>@State private var colors: [Int: ChatColor] = [:]</mark>
+BackgroundPage(background: <mark>Binding(</mark>
+    <mark>get: { colors[id] ?? .cream },</mark>
+    <mark>set: { colors[id] = $0 }</mark>
+<mark>))</mark></code>
+  </div>
+  <div>
+    <strong>BackgroundPage · Same Save action</strong>
+    <code>@Binding var background: ChatColor
+Button("Save") { background = preview }</code>
+    <div>The link carries the chat number (<b>id</b>) to the picker. <b>get</b> reads its color or Cream. <b>set</b> changes only that entry.</div>
+  </div>
+</div></div>
+</div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a> · <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-prediction" class="" aria-labelledby="title-w07-prediction" data-time="3"><div class="slide-inner"><p class="eyebrow">Keep a draft <span class="section-count">15 / 30</span></p><h2 id="title-w07-prediction" tabindex="-1">Where did “Lunch?” go?</h2><p>In Mali’s chat, type “Lunch?” without sending. Unsent text is a <strong>draft</strong>. Suppose only this chat page remembers it. SwiftUI keeps that page’s own memory (<code>@State</code>) only for its lifetime.</p><div class="codeTrace7"><div><p class="code-label">SwiftUI · local to ChatPage. Empty quotes mean no text yet. $draft connects typing to that value.</p><pre><code>@State private var draft = &quot;&quot;
+
+// Inside the chat screen
+TextField(&quot;Message&quot;, text: $draft)</code></pre></div><div class="trace7"><ol class="steps7 count7-3 depth7-3"><li><strong class="action7"><b>1</b>Open picker</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Mali stays below.</span></li><li><strong class="action7"><b>2</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">“Lunch?” remains.</span></li><li><strong class="action7"><b>3</b>Back again</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Mali is removed.</span></li></ol></div></div><p class="prompt"><span>Discuss / predict</span>The Background picker covers Mali. Back twice removes both pages. What will a fresh Mali page show?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a> · <a href="https://developer.apple.com/videos/play/wwdc2021/10022/">Apple · View lifetime</a></p></div></section>
+<section id="w07-map" class="illustrated" aria-labelledby="title-w07-map" data-time="3"><div class="slide-inner"><p class="eyebrow">Keep a draft <span class="section-count">16 / 30</span></p><h2 id="title-w07-map" tabindex="-1">Keep each draft with the chat list</h2><div class="illustration-layout"><div class="illustration-copy"><ul><li>Mali’s chat closes when you go Back. The screen that holds the chat list stays. Let it keep unsent messages, called drafts.</li><li>Give each chat a unique, stable identifier (ID). Mali is 1 and Ben is 2. Moving a row leaves its ID unchanged.</li><li>Store “Lunch?” under 1. Look up 2 when Ben opens. If 2 has no draft, show an empty box.</li></ul><p class="prompt"><span>Discuss / predict</span>Ben moves to the first row. How can you still recover Mali’s text?</p></div><figure class="teaching-illustration"><div class="illustration-scene illustration-flow" aria-label="Mali can move rows and still keep the same number."><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F5C4.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Chats (new tab)"><img src="../../images/openmoji/1F5C4.svg" alt="" width="112" height="112"></a><div><strong>Chats</strong><span>Keep drafts here</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/1F3F7.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Mali · ID 1 (new tab)"><img src="../../images/openmoji/1F3F7.svg" alt="" width="112" height="112"></a><div><strong>Mali · ID 1</strong><span>Find entry 1</span></div><b class="sequence-arrow" aria-hidden="true">↓</b></div><div class="illustration-node"><a class="source-image-link" href="https://github.com/hfg-gmuend/openmoji/blob/17.0.0/color/svg/270F.svg" target="_blank" rel="noopener" aria-label="Original OpenMoji artwork: Mali’s typing box (new tab)"><img src="../../images/openmoji/270F.svg" alt="" width="112" height="112"></a><div><strong>Mali’s typing box</strong><span>Lunch?</span></div></div></div><figcaption>Mali can move rows and still keep the same number.</figcaption><p class="illustration-credit">Course illustration · artwork: <a href="../../images/openmoji/credits.html#cabinet">OpenMoji contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (unmodified)</p></figure></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section>
+<section id="w07-binding" class="" aria-labelledby="title-w07-binding" data-time="4"><div class="slide-inner"><p class="eyebrow">Keep a draft <span class="section-count">17 / 30</span></p><h2 id="title-w07-binding" tabindex="-1">Connect the typing box to one chat</h2><p>The chat list keeps unsent text by chat number. Mali is 1, Ben is 2. A <strong>binding</strong> lets a chat read and change its own entry. <code>$draft</code> connects the box. <code>$0</code> is the new text.</p><p class="code-label">SwiftUI · id is the chat number. Read its text or use empty quotes if missing. Write new text back there.</p><pre><code>// In the list, pass this connection to ChatPage
+draft: Binding(
+    get: { drafts[id] ?? &quot;&quot; },
+    set: { drafts[id] = $0 }
+)
+
+// In ChatPage, connect the typing box
+TextField(&quot;Message&quot;, text: $draft)</code></pre><p class="prompt"><span>Discuss / predict</span>Type “Lunch?” in Mali’s box. Which numbered entry changes? What should Ben see?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-tests" class="" aria-labelledby="title-w07-tests" data-time="3"><div class="slide-inner"><p class="eyebrow">Keep a draft <span class="section-count">18 / 30</span></p><h2 id="title-w07-tests" tabindex="-1">Does “Lunch?” survive Back?</h2><div class="chat7" data-example="draft" data-prevent-swipe>
+  <p class="guide7">Type “Lunch?” to Mali. Go Back without sending, then reopen Mali. Switch storage and compare the highlighted lines.</p>
+  <div class="live7" hidden>
+    <div class="pair7">
+      <div class="screen7">
+        <div class="bar7">
+          <button type="button" data-op="back" aria-label="Back">‹ Back</button>
+          <strong tabindex="-1" data-page>Chats</strong>
+          <button type="button" data-op="picker">Background</button>
+        </div>
+        <div class="inbox7">
+          <button type="button" data-op="Mali"><b>M</b><span>Mali<small>Lunch today?</small></span><i aria-hidden="true">›</i></button>
+          <button type="button" data-op="Ben"><b>B</b><span>Ben<small>Are you free?</small></span><i aria-hidden="true">›</i></button>
+        </div>
+        <div class="room7" hidden>
+          <span class="bubble7"></span>
+          <span class="sent7" hidden></span>
+          <form><input aria-label="Message draft" maxlength="36" placeholder="Type a draft…"><button type="submit">Send</button></form>
+        </div>
+        <div class="picker7" hidden>
+          <strong>Chat background</strong>
+          <div><button type="button" data-op="Cream">Cream</button> <button type="button" data-op="Mint">Mint</button></div>
+          <div><button type="button" data-op="save">Save</button> <button type="button" data-op="cancel">Cancel</button></div>
+        </div>
+        <fieldset class="store7" >
+          <legend>Store unsent drafts in</legend>
+          <label><input type="radio" name="owner7-draft" value="page" checked> ChatPage</label>
+          <label><input type="radio" name="owner7-draft" value="list" > Chat list</label>
+        </fieldset>
+        <fieldset class="store7 scope7" hidden>
+          <legend>Background for</legend>
+          <label><input type="radio" name="scope7-draft" value="shared" checked> All chats</label>
+          <label><input type="radio" name="scope7-draft" value="person"> Each person</label>
+        </fieldset>
+      </div>
+      <div class="history7">
+        <div><strong>Navigation stack</strong><button type="button" data-op="reset">Reset</button></div>
+        <div class="layers7" aria-label="Pages from top to bottom" role="group"></div>
+        <div class="status7" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <div class="alert7" hidden>
+      <button type="button" data-op="alert"><span>Open Ben’s notification</span><small>Ben · Are you free?</small></button>
+      <fieldset><legend>When you open the notification</legend>
+        <label><input type="radio" name="route7-draft" value="push" checked> Add chat on top</label>
+        <label><input type="radio" name="route7-draft" value="replace"> Replace pages above Chats</label>
+      </fieldset>
+    </div>
+    <div class="colors7" hidden></div>
+    <div class="privacy7">JavaScript simulation · Local messages only · Highlighted SwiftUI excerpts show what changes.</div>
+  </div>
+  <div class="static7">A draft stored in ChatPage disappears when Back removes that chat. A draft stored by person in Chats survives because Chats stays on the stack.</div>
+  <div class="swift7" aria-label="SwiftUI excerpts" aria-live="polite">
+  <div data-code="page">
+    <div>
+      <strong>SwiftUI · Chat list</strong>
+      <code><mark>ChatPage()</mark></code>
+      <div>The list opens a new page. Each chat starts with empty text.</div>
+    </div>
+    <div>
+      <strong>ChatPage · owns the draft</strong>
+      <code><mark>@State private var draft = ""</mark>
+TextField("Message", text: $draft)</code>
+      <div><b>@State</b> keeps text for this page’s lifetime. Removing the page removes its text.</div>
+    </div>
+  </div>
+  <div data-code="list">
+    <div>
+      <strong>SwiftUI · Chat list owns the drafts</strong>
+      <code><mark>@State private var drafts: [Int: String] = [:]</mark>
+ChatPage(<mark>draft: Binding(</mark>
+    <mark>get: { drafts[id] ?? "" },</mark>
+    <mark>set: { drafts[id] = $0 }</mark>
+<mark>))</mark></code>
+    </div>
+    <div>
+      <strong>ChatPage · edits one draft</strong>
+      <code><mark>@Binding var draft: String</mark>
+TextField("Message", text: $draft)</code>
+      <div><b>@Binding</b> connects to the draft for one chat number (<b>id</b>). <b>get</b> reads its text or starts empty. <b>set</b> writes the new text (<b>$0</b>).</div>
+    </div>
+  </div>
+</div>
+</div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a> · <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-defect" class="" aria-labelledby="title-w07-defect" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">19 / 30</span></p><h2 id="title-w07-defect" tabindex="-1">Why did Back reopen Mali?</h2><div class="trace7"><p>You want Back from Ben’s notification to return to Chats. Watch what happens if tapping the alert <strong>adds</strong> Ben to the pile of screens (the stack).</p><ol class="steps7 count7-4 depth7-3"><li><strong class="action7"><b>1</b>Start</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Open the chat list.</span></li><li><strong class="action7"><b>2</b>Tap Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Ben sends a message while you talk to Mali.</span></li><li><strong class="action7"><b>3</b>Tap Ben’s alert</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Ben</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Ben appears. Mali is still underneath.</span></li><li><strong class="action7"><b>4</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Only Ben comes off. You see Mali again.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>What must sit directly below Ben if one Back should reveal Chats?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple · Navigation stack</a></p></div></section>
+<section id="w07-route" class="" aria-labelledby="title-w07-route" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">20 / 30</span></p><h2 id="title-w07-route" tabindex="-1">Write down the screens above Chats</h2><div class="trace7"><p>Chats stays at the bottom. SwiftUI records only the screens <strong>above</strong> Chats in an ordered list called a <strong>path</strong>. The last entry is on top.</p><ol class="steps7 count7-4 depth7-3"><li><strong class="action7"><b>1</b>Start</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7"><code>[]</code></span></li><li><strong class="action7"><b>2</b>Tap Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7"><code>[Mali]</code></span></li><li><strong class="action7"><b>3</b>Background</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7"><code>[Mali, Background]</code></span></li><li><strong class="action7"><b>4</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7"><code>[Mali]</code></span></li></ol></div><p class="prompt"><span>Discuss / predict</span>If the path contains only [Ben], what will one Back show? Why is Chats missing from the brackets?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-path" class="" aria-labelledby="title-w07-path" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">21 / 30</span></p><h2 id="title-w07-path" tabindex="-1">Let SwiftUI track each tap</h2><p>The <strong>path</strong> lists screens above Chats. Each <code>Route</code> names one screen, like <code>.chat(1)</code> for Mali. <code>@State</code> remembers the path. <code>$path</code> lets SwiftUI update it.</p><div class="codeTrace7"><div><p class="code-label">SwiftUI excerpts · Links use each chat’s number (id). Screen matching is omitted.</p><pre><code>@State private var path: [Route] = []
+
+NavigationStack(path: $path) {
+    List(chats) { chat in
+        NavigationLink(chat.name,
+                       value: Route.chat(chat.id))
+    }
+}</code></pre></div><div class="trace7"><ol class="steps7 count7-2 depth7-2"><li><strong class="action7"><b>1</b>Tap Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7"><code>[.chat(1)]</code></span></li><li><strong class="action7"><b>2</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7"><code>[]</code></span></li></ol></div></div><p class="prompt"><span>Discuss / predict</span>Start with an empty path. Tap Mali. What entry should appear? What does Back remove?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/view/navigationdestination(for:destination:)">Apple · Destinations</a></p></div></section>
+<section id="w07-destination" class="" aria-labelledby="title-w07-destination" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">22 / 30</span></p><h2 id="title-w07-destination" tabindex="-1">How does a number open Mali’s chat?</h2><p>A link adds a screen value (<code>Route</code>) to the list above Chats. For Mali this is <code>.chat(1)</code>. SwiftUI needs a rule to turn that value into a screen. That rule is called a <strong>navigation destination</strong>.</p><p class="code-label">SwiftUI · switch chooses a case. let id takes the chat number out of the value.</p><pre><code>.navigationDestination(for: Route.self) { route in
+    switch route {
+    case .chat(let id):
+        chatPage(id)
+    case .background(let id):
+        backgroundPage(id)
+    }
+}</code></pre><p class="prompt"><span>Discuss / predict</span>If Ben is chat 2, which number goes into chatPage? Which value opens the color picker?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/view/navigationdestination(for:destination:)">Apple · Destinations</a></p></div></section>
+<section id="w07-fix" class="" aria-labelledby="title-w07-fix" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">23 / 30</span></p><h2 id="title-w07-fix" tabindex="-1">Replace the path when Ben’s alert opens</h2><div class="trace7"><p>Start each trial in Mali’s chat. The <strong>path</strong> lists pages above Chats. Ben’s number is 2. Tap his alert, then Back. Compare what stays below Ben.</p><ol class="steps7 count7-4 depth7-3"><li><strong class="action7"><b>1</b>A · Add Ben</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Ben</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7"><code>path.append(.chat(2))</code></span></li><li><strong class="action7"><b>2</b>A · Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Back reveals Mali.</span></li><li><strong class="action7"><b>3</b>B · Replace</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Ben</span><span class="layer7">Chats</span></span><span class="note7"><code>path = [.chat(2)]</code></span></li><li><strong class="action7"><b>4</b>B · Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Back reveals Chats.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>Why does the same Back action reveal different pages in A and B?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple · Navigation stack</a></p></div></section>
+<section id="w07-alerts" class="" aria-labelledby="title-w07-alerts" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">24 / 30</span></p><h2 id="title-w07-alerts" tabindex="-1">Try both ways to open Ben’s notification</h2><div class="chat7" data-example="alert" data-prevent-swipe>
+  <p class="guide7">Open Mali. Choose how to open Ben’s notification, tap it and try Back. Start again from Mali with the other option.</p>
+  <div class="live7" hidden>
+    <div class="pair7">
+      <div class="screen7">
+        <div class="bar7">
+          <button type="button" data-op="back" aria-label="Back">‹ Back</button>
+          <strong tabindex="-1" data-page>Chats</strong>
+          <button type="button" data-op="picker">Background</button>
+        </div>
+        <div class="inbox7">
+          <button type="button" data-op="Mali"><b>M</b><span>Mali<small>Lunch today?</small></span><i aria-hidden="true">›</i></button>
+          <button type="button" data-op="Ben"><b>B</b><span>Ben<small>Are you free?</small></span><i aria-hidden="true">›</i></button>
+        </div>
+        <div class="room7" hidden>
+          <span class="bubble7"></span>
+          <span class="sent7" hidden></span>
+          <form><input aria-label="Message draft" maxlength="36" placeholder="Type a draft…"><button type="submit">Send</button></form>
+        </div>
+        <div class="picker7" hidden>
+          <strong>Chat background</strong>
+          <div><button type="button" data-op="Cream">Cream</button> <button type="button" data-op="Mint">Mint</button></div>
+          <div><button type="button" data-op="save">Save</button> <button type="button" data-op="cancel">Cancel</button></div>
+        </div>
+        <fieldset class="store7" hidden>
+          <legend>Store unsent drafts in</legend>
+          <label><input type="radio" name="owner7-alert" value="page" > ChatPage</label>
+          <label><input type="radio" name="owner7-alert" value="list" checked> Chat list</label>
+        </fieldset>
+        <fieldset class="store7 scope7" hidden>
+          <legend>Background for</legend>
+          <label><input type="radio" name="scope7-alert" value="shared" checked> All chats</label>
+          <label><input type="radio" name="scope7-alert" value="person"> Each person</label>
+        </fieldset>
+      </div>
+      <div class="history7">
+        <div><strong>Navigation stack</strong><button type="button" data-op="reset">Reset</button></div>
+        <div class="layers7" aria-label="Pages from top to bottom" role="group"></div>
+        <div class="status7" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+    </div>
+    <div class="alert7" >
+      <button type="button" data-op="alert"><span>Open Ben’s notification</span><small>Ben · Are you free?</small></button>
+      <fieldset><legend>When you open the notification</legend>
+        <label><input type="radio" name="route7-alert" value="push" checked> Add chat on top</label>
+        <label><input type="radio" name="route7-alert" value="replace"> Replace pages above Chats</label>
+      </fieldset>
+    </div>
+    <div class="colors7" hidden></div>
+    <div class="privacy7">JavaScript simulation · Local messages only · Highlighted SwiftUI excerpts show what changes.</div>
+  </div>
+  <div class="static7">Chats → Mali → Background puts the picker on top. Back reveals Mali. Adding Ben above Mali makes Back reveal Mali. Replacing the path with Ben makes Back reveal Chats.</div>
+  <div class="swift7" aria-label="SwiftUI excerpts" aria-live="polite"><div data-code="push">
+    <div>
+      <strong>SwiftUI · Add the sender on top</strong>
+      <code>@State private var path: [Route] = []
+
+func openAlert(_ id: Int) {
+    <mark>path.append(.chat(id))</mark>
+}</code>
+    </div>
+    <div>
+      <strong>What happens when you tap?</strong>
+      <div><code>NavigationStack(path: $path) { … }</code>The path lists screens above Chats. Each Route names a screen. <b>id</b> is the sender’s chat number.</div>
+      <div><b>append</b> keeps the earlier pages. Back reveals the page you left.</div>
+    </div>
+  </div><div data-code="replace">
+    <div>
+      <strong>SwiftUI · Replace the path</strong>
+      <code>@State private var path: [Route] = []
+
+func openAlert(_ id: Int) {
+    <mark>path = [.chat(id)]</mark>
+}</code>
+    </div>
+    <div>
+      <strong>What happens when you tap?</strong>
+      <div><code>NavigationStack(path: $path) { … }</code>The path lists screens above Chats. Each Route names a screen. <b>id</b> is the sender’s chat number.</div>
+      <div><b>=</b> replaces every entry with just the sender’s chat. Back reveals Chats.</div>
+    </div>
+  </div></div>
+</div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/understanding-the-navigation-stack">Apple · Navigation stack</a></p></div></section>
+<section id="w07-empty" class="" aria-labelledby="title-w07-empty" data-time="3"><div class="slide-inner"><p class="eyebrow">Follow a notification <span class="section-count">25 / 30</span></p><h2 id="title-w07-empty" tabindex="-1">What if Ben’s chat is gone?</h2><div class="trace7"><p>Ben’s alert carries his unique chat number, 2. Suppose chat 2 has been removed. Mali’s unsent “Lunch?” stays with the chat list under her number, 1.</p><ol class="steps7 count7-3 depth7-2"><li><strong class="action7"><b>1</b>Open Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Mali is on top. Ben’s old alert is still available.</span></li><li><strong class="action7"><b>2</b>Tap Ben’s alert</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">No chat has number 2. Return to Chats and show “Chat unavailable”.</span></li><li><strong class="action7"><b>3</b>Reopen Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Her own draft still says “Lunch?”.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>Mali has “Lunch?” waiting in her typing box. What two things should you check after tapping the old alert?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-register-stack" class="" aria-labelledby="title-w07-register-stack" data-time="3"><div class="slide-inner"><p class="eyebrow">Return to the start <span class="section-count">26 / 30</span></p><h2 id="title-w07-register-stack" tabindex="-1">Finish a form without retracing every step</h2><div class="trace7"><p>A chat app starts on <strong>Start</strong>. Registration adds three screens. Back removes one. After a successful registration, return to Start in one action.</p><ol class="steps7 count7-5 depth7-4"><li><strong class="action7"><b>1</b>Start</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Start</span></span><span class="note7">No profile yet.</span></li><li><strong class="action7"><b>2</b>Name</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Name</span><span class="layer7">Start</span></span><span class="note7">Enter Mali.</span></li><li><strong class="action7"><b>3</b>Color</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Color</span><span class="layer7">Name</span><span class="layer7">Start</span></span><span class="note7">Choose Mint.</span></li><li><strong class="action7"><b>4</b>Review</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Review</span><span class="layer7">Color</span><span class="layer7">Name</span><span class="layer7">Start</span></span><span class="note7">Check both values.</span></li><li><strong class="action7"><b>5</b>Register</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Start</span></span><span class="note7">Show Mali and Mint.</span></li></ol></div><p class="prompt"><span>Discuss / predict</span>Before registering, which screen would one Back reveal? Why should Register behave differently?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-register" class="" aria-labelledby="title-w07-register" data-time="4"><div class="slide-inner"><p class="eyebrow">Return to the start <span class="section-count">27 / 30</span></p><h2 id="title-w07-register" tabindex="-1">How can Edit name always find Name?</h2><div class="chat7 register7" data-prevent-swipe>
+<p class="guide7">Try Edit name from Review. On Name, turn on the extra Avatar page and repeat. Does the same code still work?</p>
+<div class="live7" hidden>
+  <div class="pair7">
+    <div class="screen7">
+      <div class="bar7"><button type="button" data-return>‹ Back</button><strong tabindex="-1" data-page>Start</strong></div>
+      <div class="room7">
+        <div data-step="Start">No profile yet.</div>
+        <label data-step="Name">Display name <input maxlength="18" placeholder="Try Mali" autocomplete="off"></label>
+        <label class="extra7" data-step="Name"><input type="checkbox" data-extra> Include an Avatar page</label>
+        <label data-step="Color">Chat color <select><option>Cream</option><option>Mint</option></select></label>
+        <label data-step="Avatar">Avatar <select><option>Star</option><option>Moon</option></select></label>
+        <div data-step="Review"></div>
+        <button type="button" data-edit hidden>Edit name</button>
+        <button type="button" data-next>Start registration</button>
+      </div>
+    </div>
+    <div class="history7">
+      <div><strong>Navigation stack</strong><button type="button" data-clear>Reset</button></div>
+      <div class="layers7"></div><div role="status" class="status7"></div>
+    </div>
+  </div>
+  <fieldset class="store7 pop7">
+    <legend>When you tap Register</legend>
+    <label><input type="radio" name="pop7" value="one" checked> Pop one page</label>
+    <label><input type="radio" name="pop7" value="all"> Pop all pages</label>
+  </fieldset>
+  <div class="privacy7">JavaScript simulation · No account is created. Switching options changes the next Register action.</div>
+</div>
+<div class="static7">Compare Start → Name → Color → Review with Start → Name → Avatar → Color → Review. Removing two pages in the longer form leaves Avatar on top. Edit name keeps the path through Name without registering. Both Register options save the same profile. Removing one page shows Color. Removing all pages above Start shows the saved profile.</div>
+<div class="swift7" aria-live="polite">
+<div data-code="edit"><div>
+<strong>SwiftUI · Edit name</strong>
+<code>Button("Edit name") {
+    <mark>if let i = path.lastIndex(of: .name) {</mark>
+        <mark>path = Array(path[...i])</mark>
+    }
+}</code></div><div>
+<strong>Find Name and keep it</strong>
+<div><b>lastIndex</b> finds the nearest Name. If found, <b>...i</b> keeps everything through that page. <b>Array</b> turns those entries back into a path.</div>
+<div data-trace>With Avatar, [Name, Avatar, Color, Review] becomes [Name]. Removing just two pages would leave Avatar.</div>
+</div></div>
+<div data-code="one"><div>
+<strong>SwiftUI · Register</strong>
+<code>Button("Register") {
+    registeredName = name
+    registeredColor = color
+    <mark>path.removeLast()</mark>
+}</code></div><div>
+<strong>Remove Review only</strong>
+<div>The path lists pages above Start. At Review, it holds <b data-review-path>[Name, Color, Review]</b>.</div>
+<div>Removing the last entry leaves <b data-color-path>[Name, Color]</b>. The profile is saved, but the form is still open on Color.</div>
+</div></div><div data-code="all"><div>
+<strong>SwiftUI · Register</strong>
+<code>Button("Register") {
+    registeredName = name
+    registeredColor = color
+    <mark>path.removeAll()</mark>
+}</code></div><div>
+<strong>Remove every page above Start</strong>
+<div>The path lists pages above Start. At Review, it holds <b data-review-path>[Name, Color, Review]</b>.</div>
+<div>Clearing the path leaves <b>[]</b>. Start stays on screen because it is outside the path.</div>
+</div></div></div></div><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a></p></div></section>
+<section id="w07-case" class="" aria-labelledby="title-w07-case" data-time="20"><div class="slide-inner"><p class="eyebrow">Test the chat flow <span class="section-count">28 / 30</span></p><h2 id="title-w07-case" tabindex="-1">Can Ben open without losing Mali’s draft?</h2><p>In pairs, start with Chats → Mali. Type “Lunch?” without sending. Tap Ben’s alert. One Back should show Chats. Reopening Mali should restore her unsent text (draft).</p><ul><li>One partner draws screens. Back removes the top one. Try placing Ben over Mali, then replacing Mali with Ben.</li><li>Swap roles. Track the text in two boxes labeled Mali and Ben. Keep them with Chats while other screens close.</li><li>Repeat from Mali’s Background screen. Test both Back and the two typing boxes.</li></ul><p class="prompt"><span>Discuss / predict</span>What could look correct on Ben’s screen but still fail after Back?</p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/binding">Apple · Binding</a></p></div></section>
+<section id="w07-summary" class="" aria-labelledby="title-w07-summary" data-time="5"><div class="slide-inner"><p class="eyebrow">Test the chat flow <span class="section-count">29 / 30</span></p><h2 id="title-w07-summary" tabindex="-1">Follow one conversation from start to finish</h2><div class="trace7"><p>Read the stack of pages from the bottom up. A push adds a page. Back pops the top page. A notification replaces the path with a chat. Completing registration clears the path to reveal Start.</p><ol class="steps7 count7-5 depth7-3"><li><strong class="action7"><b>1</b>Open Mali</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Keep the unsent “Lunch?” with Chats under Mali’s number.</span></li><li><strong class="action7"><b>2</b>Background</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Background</span><span class="layer7">Mali</span><span class="layer7">Chats</span></span><span class="note7">Push the color picker above Mali.</span></li><li><strong class="action7"><b>3</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Mali</span><span class="layer7">Chats</span></span><span class="note7">Pop the picker. Mali is visible.</span></li><li><strong class="action7"><b>4</b>Ben’s alert</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Ben</span><span class="layer7">Chats</span></span><span class="note7">Replace Mali with Ben. Keep Mali’s draft.</span></li><li><strong class="action7"><b>5</b>Back</strong><span class="pile7"><span class="layer7 top7"><small>Visible</small>Chats</span></span><span class="note7">Pop Ben. Only Chats remains.</span></li></ol></div><p class="download-links"><a href="../../downloads/week-07-practice.zip" download>Practice examples ↓</a> · <a href="lab/">Week 7 lab</a></p><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section>
+<section id="w07-exit" class="" aria-labelledby="title-w07-exit" data-time="5"><div class="slide-inner"><p class="eyebrow">Test the chat flow <span class="section-count">30 / 30</span></p><h2 id="title-w07-exit" tabindex="-1">Predict the next screen and the next message</h2><ul><li>Start with Chats → Mali → Background. The last screen is on top. Back removes one screen. Which one is visible now?</li><li>You type “Lunch?” to Mali and leave without sending. Where would you keep this text so reopening Mali restores it and Ben never sees it?</li><li>From Mali, tap Ben’s alert. Draw the screens from bottom to top so Ben opens and one Back returns to Chats.</li><li>After registration succeeds, which pages should remain above Start? How can the form return there at once?</li></ul><p class="sources">Read further: <a href="https://developer.apple.com/documentation/swiftui/navigationstack">Apple · NavigationStack</a> · <a href="https://developer.apple.com/documentation/swiftui/state">Apple · State</a></p></div></section></div></main>
+<footer class="navigation"><span id="chapter-label">Week 07</span><span id="position" role="status" aria-live="polite">1 / 30</span><div><button id="previous" type="button" aria-label="Previous slide">← Previous</button><button id="next" type="button" aria-label="Next slide">Next →</button></div></footer><div class="course-progress" aria-hidden="true"><i></i></div>
+<dialog id="contents" aria-labelledby="contents-title"><div class="dialog-heading"><h2 id="contents-title">Week 07 overview</h2><button id="close-overview" type="button">Close</button></div><p>Use ← → or Previous / Next to reveal points, then change slides. Read shows all content together at a comfortable text size.</p><ol><li><a href="#/w07-title">01 · Instagram chat: where does Back take you?</a></li><li><a href="#/w07-objectives">02 · What should happen after a tap?</a></li><li><a href="#/w07-stack">03 · One chat above the list</a></li><li><a href="#/w07-retrieval">04 · Try it: what will Back reveal?</a></li><li><a href="#/w07-link">05 · Turn each name into a link</a></li><li><a href="#/w07-intent">06 · Can we put a third screen on top?</a></li><li><a href="#/w07-more">07 · Add a link inside Mali’s chat</a></li><li><a href="#/w07-patterns">08 · Three choices inside one chat app</a></li><li><a href="#/w07-sheet">09 · Try a color without changing the chat</a></li><li><a href="#/w07-commit">10 · What should Save copy?</a></li><li><a href="#/w07-global">11 · One color for every conversation</a></li><li><a href="#/w07-color-question">12 · Can Mali use Mint while Ben keeps Cream?</a></li><li><a href="#/w07-per-chat">13 · Carry the chat number to Background</a></li><li><a href="#/w07-colors">14 · Try both ways to store a background</a></li><li><a href="#/w07-prediction">15 · Where did “Lunch?” go?</a></li><li><a href="#/w07-map">16 · Keep each draft with the chat list</a></li><li><a href="#/w07-binding">17 · Connect the typing box to one chat</a></li><li><a href="#/w07-tests">18 · Does “Lunch?” survive Back?</a></li><li><a href="#/w07-defect">19 · Why did Back reopen Mali?</a></li><li><a href="#/w07-route">20 · Write down the screens above Chats</a></li><li><a href="#/w07-path">21 · Let SwiftUI track each tap</a></li><li><a href="#/w07-destination">22 · How does a number open Mali’s chat?</a></li><li><a href="#/w07-fix">23 · Replace the path when Ben’s alert opens</a></li><li><a href="#/w07-alerts">24 · Try both ways to open Ben’s notification</a></li><li><a href="#/w07-empty">25 · What if Ben’s chat is gone?</a></li><li><a href="#/w07-register-stack">26 · Finish a form without retracing every step</a></li><li><a href="#/w07-register">27 · How can Edit name always find Name?</a></li><li><a href="#/w07-case">28 · Can Ben open without losing Mali’s draft?</a></li><li><a href="#/w07-summary">29 · Follow one conversation from start to finish</a></li><li><a href="#/w07-exit">30 · Predict the next screen and the next message</a></li></ol></dialog>
+<noscript><p class="no-script">Reading mode is available without JavaScript. All core explanations and examples are below; prediction answers open with their disclosure controls.</p></noscript><script>// Self-contained classic script so the downloaded Read page also works from disk.
+document.querySelectorAll('.chat7[data-example]').forEach(demo => {
+  const el = selector => demo.querySelector(selector)
+  const control = op => el('[data-op="' + op + '"]')
+  const field = el('input[aria-label="Message draft"]')
+  const heading = el('[data-page]')
+  const replies = { Mali: 'Lunch today?', Ben: 'Are you free?' }
+  const example = demo.dataset.example
+  const shared = () => el('[value=shared]').checked
+  const colorFor = name => shared() ? color : colors[name] ?? 'Cream'
+  let pages, listDrafts, pageDrafts, drafts, sent, color, colors, preview, topic
+  function showCode() {
+    const mode = topic === 'alert' ? el('.alert7 input:checked').value
+      : topic === 'color' ? el('.scope7 input:checked').value
+      : drafts === pageDrafts ? 'page' : 'list'
+    for (const panel of demo.querySelectorAll('[data-code]')) {
+      panel.hidden = panel.dataset.code !== mode
+    }
+  }
+  function updateMarkers() {
+    const owners = Object.keys(replies).filter(name => drafts[name])
+    el('.layers7').querySelectorAll('div').forEach(row => {
+      const name = row.firstChild.textContent
+      const keeps = drafts === listDrafts ? name === 'Chats' && owners.length : owners.includes(name)
+      row.querySelector('.draftMark7').hidden = !keeps
+    })
+  }
+  const top = () => pages.at(-1)
+  const sender = () => pages.includes('Ben') && !pages.includes('Mali') ? 'Mali' : 'Ben'
+
+  function render(action, focus = true) {
+    const page = top()
+    const inChat = Object.hasOwn(replies, page)
+    const picking = page === 'Background'
+    const who = picking ? pages.at(-2) : page
+    if (example === 'all') {
+      el('.store7').hidden = picking
+      el('.scope7').hidden = !picking
+    }
+    showCode()
+    heading.textContent = page
+    control('back').disabled = pages.length === 1
+    control('picker').hidden = !inChat
+    el('.inbox7').hidden = page !== 'Chats'
+    el('.room7').hidden = !inChat
+    el('.picker7').hidden = page !== 'Background'
+    if (!inChat) field.value = ''
+    if (inChat) {
+      el('.bubble7').textContent = replies[page]
+      el('.sent7').hidden = !sent[page]
+      el('.sent7').textContent = sent[page] || ''
+      field.value = drafts[page] || ''
+      el('button[type=submit]').disabled = !field.value.trim()
+    }
+    el('.screen7').dataset.tint = picking ? preview : inChat ? colorFor(page) : 'Cream'
+    el('.picker7 strong').textContent = shared() ? 'All chats · Preview' : who + ' · Preview'
+    const location = shared() ? 'One shared color' : 'Separate colors'
+    const link = picking ? ' · Route.background(' + (who === 'Mali' ? 1 : 2) + ')' : ''
+    el('.colors7').textContent = location + ' · Mali (1) ' + colorFor('Mali') + ' · Ben (2) ' + colorFor('Ben') + link
+    for (const name of Object.keys(replies)) {
+      control(name).querySelector('small').textContent =
+        example === 'color' ? 'Background · ' + colorFor(name) : replies[name]
+    }
+    for (const tone of ['Cream', 'Mint']) {
+      control(tone).setAttribute('aria-pressed', String(preview === tone))
+    }
+    const bothOpen = pages.includes('Mali') && pages.includes('Ben')
+    const from = sender()
+    control('alert').disabled = bothOpen
+    control('alert').querySelector('span').textContent = bothOpen ? 'Notification opened' : 'Open ' + from + '’s notification'
+    control('alert').querySelector('small').textContent = bothOpen ? 'Go Back to try the other option.' : from + ' · ' + replies[from]
+    el('.layers7').replaceChildren(...pages.slice().reverse().map((name, i) => {
+      const row = document.createElement('div')
+      const tag = document.createElement('span')
+      tag.textContent = i === 0 ? 'Visible' : name === 'Chats' ? 'Root' : 'Underneath'
+      const marker = document.createElement('b')
+      marker.className = 'draftMark7'
+      marker.textContent = 'Draft'
+      row.append(name, marker, tag)
+      return row
+    }))
+    updateMarkers()
+    const next = pages.at(-2)
+    el('.status7').textContent = action + ' ' + (next ? 'Back will show ' + next + '.' : 'Chats is the starting page.')
+    if (focus) heading.focus({ preventScroll: true })
+  }
+
+  function reset(focus) {
+    pages = ['Chats']
+    listDrafts = {}
+    pageDrafts = {}
+    const local = el('[value=page]')
+    local.checked = local.defaultChecked
+    el('[value=list]').checked = !local.defaultChecked
+    drafts = local.checked ? pageDrafts : listDrafts
+    sent = {}
+    color = preview = 'Cream'
+    colors = {}
+    topic = example === 'all' ? 'draft' : example
+    el('[value=shared]').checked = true
+    field.value = ''
+    el('.sent7').textContent = ''
+    el('[value=push]').checked = true
+    render('One page.', focus)
+  }
+
+  el('.alert7 fieldset').addEventListener('click', () => {
+    topic = 'alert'
+    showCode()
+  })
+  el('.alert7 fieldset').addEventListener('change', () => {
+    topic = 'alert'
+    showCode()
+  })
+  el('.scope7').addEventListener('change', () => {
+    topic = 'color'
+    if (top() === 'Background') preview = colorFor(pages.at(-2))
+    render(shared() ? 'One color for all chats.' : 'Each person has a separate color.', false)
+  })
+  el('.store7').addEventListener('click', () => {
+    topic = 'draft'
+    showCode()
+  })
+  el('.store7').addEventListener('change', () => {
+    topic = 'draft'
+    const target = el('[value=page]').checked ? pageDrafts : listDrafts
+    if (drafts === target) return
+    // Move drafts belonging to open chats, including any hidden by Background.
+    for (const name of pages.filter(name => Object.hasOwn(replies, name))) {
+      if (drafts[name]) target[name] = drafts[name]
+      delete drafts[name]
+    }
+    drafts = target
+    render(drafts === pageDrafts ? 'Each chat page holds its draft.' : 'Chats holds drafts separately for each person.', false)
+  })
+  field.addEventListener('input', () => {
+    drafts[top()] = field.value
+    updateMarkers()
+    el('button[type=submit]').disabled = !field.value.trim()
+  })
+  el('form').addEventListener('submit', event => {
+    event.preventDefault()
+    if (!field.value.trim()) return
+    sent[top()] = field.value
+    delete drafts[top()]
+    delete listDrafts[top()]
+    render('Sent to ' + top() + ' in this demo.', false)
+    field.focus()
+  })
+  demo.addEventListener('click', event => {
+    const button = event.target.closest('[data-op]')
+    if (!button || button.disabled) return
+    const op = button.dataset.op
+    switch (op) {
+      case 'reset': reset(true); return
+      case 'Mali': case 'Ben':
+        pages.push(op)
+        render('Push · Opened ' + op + '.')
+        break
+      case 'picker':
+        if (example === 'all') topic = 'color'
+        preview = colorFor(top())
+        pages.push('Background')
+        render('Push · Opened Background.')
+        break
+      case 'Cream': case 'Mint':
+        preview = op
+        render('Previewing ' + op + '.', false)
+        break
+      case 'save': case 'cancel': case 'back': {
+        if (pages.length === 1) return
+        if (op === 'save') {
+          if (shared()) color = preview
+          else colors[pages.at(-2)] = preview
+        }
+        const removed = pages.pop()
+        const lost = pageDrafts[removed]
+        delete pageDrafts[removed]
+        if (lost) render(removed + '’s page and its draft were removed.')
+        else if (listDrafts[removed]) render('Chats kept ' + removed + '’s draft.')
+        else if (removed === 'Background' && drafts[top()]) render(top() + ' stayed on the stack with its draft.')
+        else render('Pop · Removed ' + removed + '.')
+        break
+      }
+      case 'alert': {
+        topic = 'alert'
+        const from = sender()
+        if (el('[value=replace]').checked) {
+          for (const name of pages) delete pageDrafts[name]
+          pages = ['Chats', from]
+          render('Replaced pages above Chats with ' + from + '.')
+        } else {
+          pages.push(from)
+          render('Push · Added ' + from + ' on top.')
+        }
+        break
+      }
+    }
+  })
+  reset(false)
+  el('.static7').hidden = true
+  el('.live7').hidden = false
+})
+
+document.querySelectorAll('.register7').forEach(demo => {
+  const el = s => demo.querySelector(s)
+  const name = el('[data-step=Name] input'), color = el('select')
+  const extra = el('[data-extra]'), avatar = el('[data-step=Avatar] select')
+  const steps = () => extra.checked ? ['Start','Name','Avatar','Color','Review'] : ['Start','Name','Color','Review']
+  const next = el('[data-next]'), back = el('[data-return]')
+  let index = 0, result = ''
+  const single = () => el('[value=one]').checked
+  const edit = el('[data-edit]')
+  function updateCode(editing = false) {
+    el('[data-code=edit]').hidden = !editing
+    el('[data-code=one]').hidden = editing || !single()
+    el('[data-code=all]').hidden = editing || single()
+  }
+  el('.pop7').onchange = () => updateCode()
+  const profile = () => [name.value.trim(), ...(extra.checked ? [avatar.value] : []), color.value].join(' · ')
+  function render(focus = true) {
+    const screens = steps()
+    const page = screens[index]
+
+    demo.querySelectorAll('[data-review-path]').forEach(node=>node.textContent='['+screens.slice(1).join(', ')+']')
+    el('[data-color-path]').textContent='['+screens.slice(1,-1).join(', ') + ']'
+    const heading = el('[data-page]')
+    heading.textContent = page
+    edit.hidden = page !== 'Review'
+    el('[data-step="Start"]').textContent = result || 'No profile yet.'
+    el('[data-step="Review"]').textContent = 'Check your profile · ' + profile()
+    demo.querySelectorAll('[data-step]').forEach(step => step.hidden = step.dataset.step !== page)
+    next.textContent = ({Start:'Start registration', Review:'Register', Color:'Review'})[page] || 'Next'
+    if (result && !index) next.textContent = 'Try again from Review'
+    next.disabled = index === 1 && !name.value.trim()
+    back.disabled = !index
+    el('.layers7').replaceChildren(...screens.slice(0,index+1).reverse().map((label,i)=>{
+      const row = document.createElement('div'), tag = document.createElement('span')
+      tag.textContent = i === 0 ? 'Visible' : label === 'Start' ? 'Root' : 'Underneath'
+      row.append(label,tag)
+      return row
+    }))
+    el('.status7').textContent = (result ? result + ' · ' : '') +
+      'Path = [' + screens.slice(1,index+1).join(', ') + ']'
+    updateCode()
+    if (focus) (index === 1 ? name : heading).focus({preventScroll:true})
+  }
+  edit.onclick = () => {
+    const path = steps().slice(1, index + 1)
+    if (path.at(-1) !== 'Review') return
+    const i = path.lastIndexOf('Name')
+    if (i === -1) return
+    const kept = path.slice(0, i + 1)
+    index = kept.length
+    render()
+    el('[data-trace]').textContent = '[' + path.join(', ') + '] → [' + kept.join(', ') + ']. ' +
+      (extra.checked ? 'Removing only two would leave Avatar.' : 'Now try adding Avatar.')
+    updateCode(true)
+    name.select()
+  }
+  extra.onchange = () => {
+    render(false)
+    el('[data-trace]').textContent = 'Try [' + steps().slice(1).join(', ') + '] → [Name].'
+    updateCode(true)
+  }
+  name.oninput = () => next.disabled = !name.value.trim()
+  back.onclick = () => { if (index) index--; render() }
+  next.onclick = () => {
+    if (steps()[index] === 'Review') {
+      result = 'Registered · ' + profile()
+      index = single() ? index - 1 : 0
+    } else if (result && !index) index = steps().length - 1
+    else index++
+    render()
+  }
+  el('[data-clear]').onclick = () => {
+    index = 0
+    result = name.value = ''
+    color.selectedIndex = avatar.selectedIndex = 0
+    extra.checked = false
+    el('[value=one]').checked = true
+    render()
+  }
+  el('.static7').hidden = true
+  el('.live7').hidden = false
+  render(false)
+})
+</script><script type="module" src="/src/main.js"></script></body></html>

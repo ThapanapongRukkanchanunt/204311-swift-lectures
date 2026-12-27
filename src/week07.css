@@ -1,0 +1,66 @@
+/* Chat navigation traces. Every column is a single Reveal step. */
+.reveal .trace7 .steps7 {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;
+  list-style:none; padding:0; margin:18px 0; width:100%;
+}
+.reveal .trace7 .count7-4 {grid-template-columns:repeat(4,minmax(0,1fr))}
+.reveal .trace7 .count7-5 {grid-template-columns:repeat(5,minmax(0,1fr))}
+.reveal .trace7 .steps7 li {
+  list-style:none; display:flex; flex-direction:column; gap:12px;
+  padding:0; margin:0; line-height:1.23; min-width:0;
+}
+.reveal .trace7 .action7 {
+  display:flex; align-items:center; gap:10px; color:#442574;
+  font-size:22px; font-weight:750; text-align:left;
+}
+.reveal .trace7 .action7 b {
+  display:grid; place-items:center; background:#FFEDCD; color:#74420A; border-radius:50%;
+  font-size:19px; width:32px; height:32px; flex:none;
+}
+.reveal .trace7 .pile7 {
+  display:flex; flex-direction:column; justify-content:flex-end; gap:5px;
+  min-height:124px; padding-bottom:6px; border-bottom:3px solid #442574;
+}
+.reveal .trace7 .depth7-3 .pile7 {min-height:172px}
+.reveal .trace7 .layer7,.reveal .trace7 .overlay7 {
+  display:flex; justify-content:center; align-items:center; box-sizing:border-box;
+  background:#E9E0F7; border:2px solid #6D3BC1; color:#442574;
+  border-radius:9px; min-height:42px; font-size:22px; font-weight:650;
+}
+.reveal .trace7 .top7 {
+  background:#442574; color:white; border-color:#442574; flex-direction:column;
+  min-height:66px; font-size:24px;
+}
+.reveal .trace7 .top7 small {
+  display:block; color:#FFE5AD; text-transform:uppercase; font-weight:750;
+  letter-spacing:.09em; font-size:15px; line-height:1.25;
+}
+.reveal .trace7 .overlay7 {background:#D9F2E8; color:#175A44; border:2px dashed #218060; margin-inline:16px}
+.reveal #w07-sheet .trace7 .pile7 {min-height:219px}
+.reveal .trace7 .note7 {font-size:21px; line-height:1.32; text-align:left; color:#302C3C}
+.reveal .trace7 .note7 code {font-size:19px; padding:2px; white-space:normal}
+.deck.enhanced .reveal section:has(.trace7) .prompt {margin:16px 0 12px; padding:13px 18px}
+.deck.enhanced .reveal section:has(.trace7) .sources {margin-top:10px}
+@media(max-width:1100px){
+  body:not(.deck.enhanced) .reveal .trace7 .steps7 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:660px){
+  body:not(.deck.enhanced) .reveal .trace7 .steps7 {grid-template-columns:1fr;gap:28px}
+  body:not(.deck.enhanced) .reveal .trace7 .steps7 .pile7 {min-height:auto!important}
+  body:not(.deck.enhanced) .reveal .trace7 .note7 {font-size:18px}
+}
+@media print {
+  .reveal .trace7 .steps7 li {break-inside:avoid}
+  .reveal .trace7 .pile7 {print-color-adjust:exact}
+}
+
+.reveal .trace7 .count7-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
+.deck.enhanced .reveal .codeTrace7 {display:grid; grid-template-columns: minmax(0,1fr) 444px; gap:28px; align-items:center}
+.deck.enhanced .reveal .codeTrace7 pre {width:100%; box-sizing:border-box; margin:8px 0; padding:16px}
+.deck.enhanced .reveal .codeTrace7 .code-label {margin:0 0 6px}
+.deck.enhanced .reveal #w07-prediction .codeTrace7 {grid-template-columns: 520px minmax(0,1fr)}
+.deck.enhanced .reveal #w07-prediction .steps7 {gap:12px}
+.deck.enhanced .reveal #w07-path .codeTrace7 {grid-template-columns: minmax(0,1fr) 374px}
+@media(max-width:660px){
+  body:not(.deck.enhanced) .reveal .trace7 .count7-2 {grid-template-columns:1fr}
+}

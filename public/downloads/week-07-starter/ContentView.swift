@@ -1,11 +1,8 @@
 import SwiftUI
-struct Request: Identifiable {
-    let id = UUID()
-    var title: String
-}
+
+// Chat-only catch-up entry. Keep your existing tabs when using Week 4.
 struct ContentView: View {
-    @State private var requests = [Request(title: "Library help"), Request(title: "IT help")]
     var body: some View {
-        List(requests) { item in Text(item.title) }
+        Week7Chats()
     }
 }

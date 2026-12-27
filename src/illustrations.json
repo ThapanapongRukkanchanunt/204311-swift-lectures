@@ -588,100 +588,28 @@
     ]
   },
   {
-    "id": "w07-intent",
-    "week": "07",
-    "type": "compare",
-    "caption": "The user’s intent suggests the navigation structure.",
-    "nodes": [
-      {
-        "icon": "magnify",
-        "label": "Explore an item",
-        "detail": "Open its detail",
-        "file": "1F50D.svg"
-      },
-      {
-        "icon": "pencil",
-        "label": "Complete a task",
-        "detail": "Open an editor",
-        "file": "270F.svg"
-      },
-      {
-        "icon": "compass",
-        "label": "Change area",
-        "detail": "Choose a top-level destination",
-        "file": "1F9ED.svg"
-      }
-    ]
-  },
-  {
-    "id": "w07-sheet",
-    "week": "07",
-    "type": "compare",
-    "caption": "A temporary editor needs an explicit exit policy.",
-    "nodes": [
-      {
-        "icon": "save",
-        "label": "Save",
-        "detail": "Commit the accepted draft",
-        "file": "1F4BE.svg"
-      },
-      {
-        "icon": "back",
-        "label": "Cancel / dismiss",
-        "detail": "Apply the chosen discard policy",
-        "file": "21A9.svg"
-      }
-    ]
-  },
-  {
     "id": "w07-map",
     "week": "07",
     "type": "flow",
-    "caption": "Temporary editor input returns through a deliberate commit.",
+    "caption": "Mali can move rows and still keep the same number.",
     "nodes": [
       {
         "icon": "cabinet",
-        "label": "List owner",
-        "detail": "Owns saved records",
+        "label": "Chats",
+        "detail": "Keep drafts here",
         "file": "1F5C4.svg"
       },
       {
         "icon": "tag",
-        "label": "Detail",
-        "detail": "Selects one identity",
+        "label": "Mali · ID 1",
+        "detail": "Find entry 1",
         "file": "1F3F7.svg"
       },
       {
         "icon": "pencil",
-        "label": "Editor",
-        "detail": "Owns a draft, commits to owner",
+        "label": "Mali’s typing box",
+        "detail": "Lunch?",
         "file": "270F.svg"
-      }
-    ]
-  },
-  {
-    "id": "w07-route",
-    "week": "07",
-    "type": "flow",
-    "caption": "A stable reference connects navigation to current data.",
-    "nodes": [
-      {
-        "icon": "tag",
-        "label": "Route",
-        "detail": "Carries a record ID",
-        "file": "1F3F7.svg"
-      },
-      {
-        "icon": "magnify",
-        "label": "Lookup",
-        "detail": "Find the current record",
-        "file": "1F50D.svg"
-      },
-      {
-        "icon": "phone",
-        "label": "Destination",
-        "detail": "Show data or a missing state",
-        "file": "1F4F1.svg"
       }
     ]
   },
@@ -689,24 +617,24 @@
     "id": "w07-patterns",
     "week": "07",
     "type": "compare",
-    "caption": "Different navigation patterns can serve different levels.",
+    "caption": "Each choice serves a different purpose.",
     "nodes": [
       {
         "icon": "compass",
-        "label": "Tabs",
-        "detail": "Requests and Settings",
+        "label": "Tab",
+        "detail": "Switch to Chats",
         "file": "1F9ED.svg"
       },
       {
         "icon": "books",
         "label": "Stack",
-        "detail": "Requests, then one detail",
+        "detail": "Open Mali, then Background",
         "file": "1F4DA.svg"
       },
       {
         "icon": "pencil",
         "label": "Sheet",
-        "detail": "Add a request, then return",
+        "detail": "Preview the color",
         "file": "270F.svg"
       }
     ]

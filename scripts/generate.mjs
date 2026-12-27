@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import {lessons} from './lessons.mjs';
 import {isLabReleased,isReleased,lockedPage} from './availability.mjs';
 for (const {week,slides,title,label} of lessons) {
@@ -10,13 +10,16 @@ if(!isReleased(week)){
 const escape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const sections = slides.map((s,i)=>`<section id="${s.id}" class="${s.kind||''}" aria-labelledby="title-${s.id}" data-time="${s.time}"><div class="slide-inner"><p class="eyebrow">${s.chapter} <span class="section-count">${String(i+1).padStart(2,'0')} / ${slides.length}</span></p><h2 id="title-${s.id}" tabindex="-1">${s.title}</h2>${s.body}${s.source?`<p class="sources">Read further: ${s.source}</p>`:''}</div></section>`).join('\n');
 const toc = slides.map((s,i)=>`<li><a href="#/${s.id}">${String(i+1).padStart(2,'0')} · ${s.title}</a></li>`).join('');
+// Inline this local simulation so Read also works from an extracted file without a module server.
+const chatDemo = week==='07' ? '<script>'+await readFile('src/chat7.js','utf8')+'</script>' : '';
+const chatStyle = week==='07' ? '<style>'+await readFile('src/chat7.css','utf8')+'</style>' : '';
 const shell = reading => `<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Week ${week}: ${title}. Interactive CS 311 lecture."><title>Week ${week} · ${title} · CS 311</title><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="/src/style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Week ${week}: ${title}. Interactive CS 311 lecture."><title>Week ${week} · ${title} · CS 311</title><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="/src/style.css">${chatStyle}</head>
 <body class="${reading?'reading':'deck'}"><a class="skip" href="#main">Skip to lesson</a><header class="toolbar"><a class="brand" href="../../index.html">204311 <span>/ SWIFT</span></a><span class="lesson-label">W${week} · ${label}</span><nav aria-label="Lesson tools"><button id="overview" type="button">Overview</button><a href="${reading?'index.html':'reading.html'}" id="mode-link">${reading?'Slides':'Read'}</a><a href="../../downloads/week-${week}-offline.zip" download>Offline ↓</a></nav></header>
 <main id="main" class="reveal" tabindex="-1"><h1 class="sr-only">Week ${week} ${title}</h1><div class="slides">${sections}</div></main>
 <footer class="navigation"><span id="chapter-label">Week ${week}</span><span id="position" role="status" aria-live="polite">1 / ${slides.length}</span><div><button id="previous" type="button" aria-label="Previous slide">← Previous</button><button id="next" type="button" aria-label="Next slide">Next →</button></div></footer><div class="course-progress" aria-hidden="true"><i></i></div>
 <dialog id="contents" aria-labelledby="contents-title"><div class="dialog-heading"><h2 id="contents-title">Week ${week} overview</h2><button id="close-overview" type="button">Close</button></div><p>Use ← → or Previous / Next to reveal points, then change slides. Read shows all content together at a comfortable text size.</p><ol>${toc}</ol></dialog>
-<noscript><p class="no-script">Reading mode is available without JavaScript. All core explanations and examples are below; prediction answers open with their disclosure controls.</p></noscript><script type="module" src="/src/main.js"></script></body></html>`;
+<noscript><p class="no-script">Reading mode is available without JavaScript. All core explanations and examples are below; prediction answers open with their disclosure controls.</p></noscript>${chatDemo}<script type="module" src="/src/main.js"></script></body></html>`;
 await mkdir(`2027/week-${week}`,{recursive:true});
 await writeFile(`2027/week-${week}/index.html`,shell(false));
 await writeFile(`2027/week-${week}/reading.html`,shell(true));

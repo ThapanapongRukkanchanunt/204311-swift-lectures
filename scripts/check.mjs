@@ -23,7 +23,7 @@ for(const v of visuals){
 }
 console.log('PASS: image provenance, attribution, alt text, asset hashes and private-cue boundary.');
 const artwork=JSON.parse(await readFile('dist/images/openmoji/manifest.json','utf8'));
-assert.equal(illustrations.length,57);
+assert.equal(illustrations.length,54);
 assert.equal(new Set(illustrations.map(v=>v.id)).size,illustrations.length);
 for(const a of artwork.assets){
  assert.ok(a.author&&a.source&&a.title);
@@ -38,7 +38,7 @@ for(const v of illustrations){
  assert.ok(s.body.includes('CC BY-SA 4.0'));
 }
 await access('dist/images/openmoji/LICENSE.txt');
-console.log('PASS: 57 shared manifest illustrations, original artwork hashes, source/artist/license metadata and dedicated code layouts. Week 04 has separately verified examples.');
+console.log('PASS: 54 shared manifest illustrations, original artwork hashes, source/artist/license metadata and dedicated code layouts. Week 04 has separately verified examples.');
 assert.equal(lessons.length,15);
 for(const lesson of lessons){
  assert.equal(lesson.slides.reduce((n,s)=>n+s.time,0),120,lesson.week);
@@ -114,4 +114,29 @@ if(isLabReleased('05')){
  const index=await readFile('dist/2027/labs/index.html','utf8');
  assert.doesNotMatch(page,/class="draft"|ฉบับรอตรวจทาน/);
  assert.ok(index.includes('Week 05 — '+lessons.find(l=>l.week==='05').labTitle+'</a></li>'));
+}
+
+if(isReleased('07')){
+ const slides=lessons.find(l=>l.week==='07').slides;
+ assert.equal(slides.length,30);
+ const diagrams=slides.filter(s=>s.body.includes('class="trace7"'));
+ assert.equal(diagrams.length,13);
+ for(const id of ['w07-intent','w07-sheet','w07-route']){
+  assert.ok(diagrams.some(s=>s.id===id && s.body.includes('class="pile7"') && s.body.includes('Visible')));
+ }
+ for(const file of ['index','reading']){
+  const html=await readFile('dist/2027/week-07/'+file+'.html','utf8');
+  for(const id of ['retrieval','colors','tests','alerts','register']){
+   assert.ok(html.includes('id="w07-'+id+'"'));
+  }
+  assert.ok(html.includes('path.lastIndex(of: .name)'));
+  assert.doesNotMatch(html,/instructor-notes|course-decisions/);
+ }
+ if(isLabReleased('07')){
+  const page=await readFile('dist/2027/week-07/lab/index.html','utf8');
+  assert.doesNotMatch(page,/class="draft"|ฉบับรอตรวจทาน/);
+  assert.equal((page.match(/class="lab-capture"/g)||[]).length,5);
+  await access('dist/downloads/week-07-starter/Week7Chats.swift');
+ }
+ console.log('PASS: Week 07 stack diagrams, registration, interactive pages and lab release.');
 }
